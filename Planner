@@ -1,0 +1,3153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="小生物日程" />
+  <meta name="theme-color" content="#F6F7FB" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
+  <title>小生物日程</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Long+Cang&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      width: 100%; height: 100%;
+      background: #141418;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    :root {
+      --butter: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --font-main: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
+      --font-num: "Inter", -apple-system, sans-serif;
+      --radius-card: 20px;
+      --radius-pill: 999px;
+      --card-border: 1px solid var(--border);
+      --card-shadow: 0 6px 20px var(--shadow-tint);
+      --orb-radius: 50%;
+    }
+
+    /* ==================== 8 PALETTES ==================== */
+    [data-palette="cloud"] {
+      --bg: #F6F7FB; --surface: #FFFFFF; --surface-alt: #EFF1F7;
+      --ink: #181A20; --muted: #7C8292; --border: rgba(24,26,32,0.08);
+      --accent: #3B82F6; --accent-soft: rgba(59,130,246,0.12); --accent-ink: #FFFFFF;
+      --ok: #10B981; --danger: #EF4444; --warn: #F59E0B; --shadow-tint: rgba(24,26,32,0.06);
+    }
+    [data-palette="matcha"] {
+      --bg: #F3F6F0; --surface: #FCFDFB; --surface-alt: #E7EFE1;
+      --ink: #1E2A20; --muted: #6C7D6E; --border: rgba(30,42,32,0.1);
+      --accent: #4D8B55; --accent-soft: rgba(77,139,85,0.13); --accent-ink: #FFFFFF;
+      --ok: #2F9E44; --danger: #D94848; --warn: #D97706; --shadow-tint: rgba(30,42,32,0.07);
+    }
+    [data-palette="peach"] {
+      --bg: #FDF5F2; --surface: #FFFFFF; --surface-alt: #F9E9E2;
+      --ink: #2C1D1A; --muted: #8E746E; --border: rgba(44,29,26,0.09);
+      --accent: #E86A4A; --accent-soft: rgba(232,106,74,0.13); --accent-ink: #FFFFFF;
+      --ok: #2B9348; --danger: #DC2626; --warn: #D97706; --shadow-tint: rgba(232,106,74,0.09);
+    }
+    [data-palette="lavender"] {
+      --bg: #F6F3FC; --surface: #FFFFFF; --surface-alt: #ECE6F9;
+      --ink: #211B33; --muted: #7B7294; --border: rgba(33,27,51,0.09);
+      --accent: #7C5CFA; --accent-soft: rgba(124,92,250,0.13); --accent-ink: #FFFFFF;
+      --ok: #10B981; --danger: #E11D48; --warn: #D97706; --shadow-tint: rgba(124,92,250,0.09);
+    }
+    [data-palette="paper"] {
+      --bg: #F9F4E8; --surface: #FFFDF7; --surface-alt: #EFE7D5;
+      --ink: #2D261E; --muted: #827665; --border: rgba(45,38,30,0.14);
+      --accent: #C55A33; --accent-soft: rgba(197,90,51,0.13); --accent-ink: #FFFFFF;
+      --ok: #3B7A57; --danger: #B9382C; --warn: #B87333; --shadow-tint: rgba(45,38,30,0.08);
+    }
+    [data-palette="midnight"] {
+      --bg: #0E1016; --surface: #171A24; --surface-alt: #212636;
+      --ink: #F3F4F8; --muted: #8E95AA; --border: rgba(255,255,255,0.1);
+      --accent: #60A5FA; --accent-soft: rgba(96,165,250,0.16); --accent-ink: #0B1120;
+      --ok: #34D399; --danger: #FB7185; --warn: #FBBF24; --shadow-tint: rgba(0,0,0,0.45);
+    }
+    [data-palette="cyber"] {
+      --bg: #070B0E; --surface: #0E161C; --surface-alt: #14222B;
+      --ink: #E6F8F9; --muted: #6E9AA5; --border: rgba(34,211,238,0.24);
+      --accent: #22D3EE; --accent-soft: rgba(34,211,238,0.15); --accent-ink: #061318;
+      --ok: #2DD4BF; --danger: #F43F5E; --warn: #F59E0B; --shadow-tint: rgba(0,0,0,0.55);
+    }
+    [data-palette="forest"] {
+      --bg: #121B16; --surface: #1A2720; --surface-alt: #23352B;
+      --ink: #ECF5EE; --muted: #8FA897; --border: rgba(167,243,208,0.14);
+      --accent: #6EE7B7; --accent-soft: rgba(110,231,183,0.15); --accent-ink: #0C1F16;
+      --ok: #34D399; --danger: #F87171; --warn: #FBBF24; --shadow-tint: rgba(0,0,0,0.45);
+    }
+
+    /* ==================== 5 EXTREME SKELETONS ==================== */
+    [data-skeleton="fluid"] {
+      --font-main: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
+      --font-num: "Inter", -apple-system, sans-serif;
+      --radius-card: 22px;
+      --radius-pill: 999px;
+      --card-border: 1px solid var(--border);
+      --card-shadow: 0 8px 24px var(--shadow-tint);
+      --orb-radius: 50%;
+    }
+    [data-skeleton="pixel"] {
+      --font-main: "Silkscreen", "PingFang SC", monospace;
+      --font-num: "Silkscreen", monospace;
+      --radius-card: 0px;
+      --radius-pill: 0px;
+      --card-border: 2px solid var(--ink);
+      --card-shadow: 4px 4px 0px var(--ink);
+      --orb-radius: 4px;
+    }
+    [data-skeleton="clay"] {
+      --font-main: "Fredoka", "PingFang SC", sans-serif;
+      --font-num: "Fredoka", sans-serif;
+      --radius-card: 26px;
+      --radius-pill: 999px;
+      --card-border: 2.5px solid var(--ink);
+      --card-shadow: 0 5px 0 var(--ink);
+      --orb-radius: 46% 54% 48% 52% / 50% 48% 52% 50%;
+    }
+    [data-skeleton="journal"] {
+      --font-main: "Long Cang", "Kaiti SC", "STKaiti", serif;
+      --font-num: "JetBrains Mono", monospace;
+      --radius-card: 10px;
+      --radius-pill: 12px;
+      --card-border: 1.5px dashed var(--ink);
+      --card-shadow: 2px 3px 0 var(--border);
+      --orb-radius: 50%;
+    }
+    [data-skeleton="terminal"] {
+      --font-main: "JetBrains Mono", "PingFang SC", monospace;
+      --font-num: "JetBrains Mono", monospace;
+      --radius-card: 6px;
+      --radius-pill: 4px;
+      --card-border: 1.5px solid var(--accent);
+      --card-shadow: 0 0 0 1px var(--border), 0 6px 18px var(--shadow-tint);
+      --orb-radius: 16px;
+    }
+
+    /* ==================== STAGE & IPHONE SHELL ==================== */
+    .stage {
+      width: 100%; height: 100dvh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+      background: radial-gradient(circle at 50% 0%, #242432 0%, #111116 70%);
+    }
+    .iphone-shell {
+      width: 393px; height: 836px;
+      max-height: calc(100dvh - 32px);
+      min-height: 620px;
+      border-radius: 54px;
+      padding: 11px;
+      background: linear-gradient(145deg, #3c3c44, #1b1b20 45%, #2e2e36);
+      box-shadow: 0 32px 76px rgba(0,0,0,0.68), inset 0 0 0 2px rgba(255,255,255,0.13);
+      display: flex; flex-direction: column;
+      position: relative;
+    }
+    .iphone-screen {
+      flex: 1;
+      border-radius: 44px;
+      overflow: hidden;
+      position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-main);
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    .dynamic-island {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      width: 110px; height: 30px; border-radius: 20px; background: #000;
+      z-index: 70; pointer-events: none;
+    }
+    .status-bar {
+      height: 46px; padding: 14px 26px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; font-weight: 700; font-family: var(--font-num);
+      z-index: 30; flex-shrink: 0;
+    }
+
+    @media (max-width: 500px) {
+      .stage { padding: 0; background: var(--bg); height: 100dvh; }
+      .iphone-shell {
+        width: 100%; height: 100dvh; max-height: none; min-height: 0;
+        border-radius: 0; padding: 0; background: none; box-shadow: none;
+      }
+      .iphone-screen {
+        border-radius: 0;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .dynamic-island, .status-bar { display: none; }
+    }
+
+    /* ==================== DYNAMIC SCENE CANVAS ==================== */
+    #bgCanvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      z-index: 1; pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    /* ==================== CRISP INTERACTIVE ELEMENTS (NO BLURRY SCALE) ==================== */
+    .pop-el {
+      cursor: pointer;
+      transition: transform 0.2s var(--butter), box-shadow 0.2s var(--butter), background 0.2s ease, opacity 0.2s ease;
+    }
+    .pop-el:hover { transform: translateY(-2px); }
+    .pop-el:active { transform: translateY(1px); }
+    [data-motion="reduced"] .pop-el:hover,
+    [data-motion="reduced"] .pop-el:active { transform: none; }
+
+    /* ==================== TOP HEADER ==================== */
+    .top-bar {
+      position: relative; z-index: 35;
+      padding: 8px 18px 10px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 38px; height: 38px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: var(--card-border);
+      box-shadow: 0 4px 12px var(--shadow-tint);
+      color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .icon-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    /* ==================== UNIFIED TOP BANNER ==================== */
+    .top-banner {
+      position: absolute; top: 12px; left: 14px; right: 14px; z-index: 95;
+      background: var(--surface);
+      color: var(--ink);
+      border: var(--card-border);
+      border-radius: var(--radius-card);
+      box-shadow: 0 14px 36px var(--shadow-tint);
+      padding: 12px 14px;
+      display: flex; align-items: center; gap: 11px;
+      transform: translateY(-150%);
+      transition: transform 0.36s var(--butter);
+    }
+    .top-banner.show { transform: translateY(0); }
+
+    /* ==================== SKIN DROPDOWN PANEL ==================== */
+    .skin-dropdown {
+      position: absolute; top: 96px; left: 14px; right: 14px; z-index: 65;
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--radius-card);
+      box-shadow: 0 18px 46px var(--shadow-tint);
+      padding: 14px;
+      opacity: 0; transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.26s var(--butter);
+      max-height: 70%;
+      overflow-y: auto;
+    }
+    @media (max-width: 500px) {
+      .skin-dropdown { top: calc(env(safe-area-inset-top, 0px) + 58px); }
+    }
+    .skin-dropdown.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .skin-dropdown::-webkit-scrollbar { display: none; }
+
+    .h-scroll-row {
+      display: flex; gap: 7px; overflow-x: auto; padding: 2px 1px 4px;
+      scrollbar-width: none; cursor: grab;
+    }
+    .h-scroll-row::-webkit-scrollbar { display: none; }
+    .h-scroll-row.grabbing { cursor: grabbing; }
+
+    .row-nav-btn {
+      width: 22px; height: 22px; border-radius: var(--radius-pill);
+      background: var(--surface-alt); color: var(--muted);
+      border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .row-nav-btn:hover { color: var(--ink); }
+
+    .skin-chip {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-alt);
+      border: 1.5px solid transparent;
+      color: var(--ink);
+      font-size: 11.5px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px;
+      cursor: pointer; white-space: nowrap;
+      transition: transform 0.18s var(--butter), border-color 0.18s ease, background 0.18s ease;
+    }
+    .skin-chip:hover { transform: translateY(-2px); }
+    .skin-chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* ==================== MAIN VIEWPORT & TASK CARDS ==================== */
+    .main-viewport {
+      position: relative; z-index: 15;
+      flex: 1; overflow-y: auto;
+      padding: 6px 16px 175px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .main-viewport::-webkit-scrollbar { display: none; }
+
+    .task-swipe-shell {
+      position: relative;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      margin-bottom: 11px;
+    }
+    .timer-swipe-shell {
+      margin-bottom: 8px;
+    }
+
+    .swipe-bg {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px;
+      font-size: 13px; font-weight: 700; color: #fff;
+      pointer-events: none;
+      opacity: 0;
+      border-radius: var(--radius-card);
+      transition: opacity 0.12s ease;
+    }
+    .swipe-action-label {
+      display: inline-flex; align-items: center; gap: 5px;
+      opacity: 0; white-space: nowrap;
+      transition: opacity 0.12s ease;
+    }
+    .swipe-action-label.armed { font-weight: 800; }
+
+    .task-card-inner {
+      position: relative; z-index: 2;
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--card-shadow);
+      padding: 13px 14px;
+      display: flex; align-items: center; gap: 11px;
+      touch-action: pan-y;
+      transition: transform 0.28s var(--butter), opacity 0.25s ease, box-shadow 0.2s ease;
+    }
+    .task-card-inner:hover {
+      transform: translateY(-2px);
+    }
+    .task-card-inner.dragging {
+      transition: none !important;
+    }
+    .task-card-inner.faded-done { opacity: 0.34; }
+
+    /* Compact Timer / Alarm Card (Lower visual weight, placed below tasks) */
+    .timers-section-divider {
+      display: flex; align-items: center; gap: 8px;
+      margin: 14px 4px 8px;
+      font-size: 10.5px; font-weight: 700; color: var(--muted);
+    }
+    .timers-section-divider::after {
+      content: ""; flex: 1; height: 1px; background: var(--border);
+    }
+    .timer-card-inner {
+      padding: 9px 12px;
+      gap: 9px;
+      background: var(--surface-alt);
+      box-shadow: 0 3px 10px var(--shadow-tint);
+    }
+    .timer-card-inner.ringing {
+      border-color: var(--danger);
+      animation: ringShake 0.4s ease-in-out infinite alternate;
+    }
+    @keyframes ringShake {
+      from { transform: translateX(-2px); }
+      to { transform: translateX(2px); }
+    }
+    .timer-badge {
+      width: 30px; height: 30px; flex-shrink: 0;
+      border-radius: var(--radius-pill);
+      background: var(--ink); color: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .timer-bar-track {
+      height: 3px; width: 100%;
+      background: var(--border);
+      border-radius: 99px; overflow: hidden; margin-top: 5px;
+    }
+    .timer-bar-fill {
+      height: 100%; background: var(--accent);
+      transition: width 0.8s linear;
+    }
+
+    /* Check Hit Area */
+    .check-hit-area {
+      width: 32px; height: 32px; margin: -4px 0 -4px -4px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .check-box {
+      width: 22px; height: 22px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; color: #fff;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    [data-skeleton="pixel"] .check-box { border-color: var(--ink); border-radius: 0; }
+    .check-box.checked { background: var(--ok); border-color: var(--ok); }
+
+    /* ==================== COMPLETION PILL (BELOW TASKS) ==================== */
+    .completion-wrap {
+      position: absolute; left: 18px; right: 18px; bottom: 98px; z-index: 30;
+      transition: opacity 0.35s ease, transform 0.38s var(--butter);
+    }
+    .completion-wrap.vanished {
+      opacity: 0; transform: translateY(14px); pointer-events: none;
+    }
+    .completion-pill {
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 24px var(--shadow-tint);
+      padding: 9px 15px;
+      display: flex; align-items: center; gap: 10px;
+      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+    .completion-pill.all-clear {
+      background: var(--ok); color: #fff; border-color: var(--ok);
+    }
+    .progress-track {
+      flex: 1; height: 6px; border-radius: 99px;
+      background: var(--surface-alt); overflow: hidden;
+    }
+    .completion-pill.all-clear .progress-track { background: rgba(255,255,255,0.3); }
+    .progress-fill {
+      height: 100%; border-radius: 99px; background: var(--accent);
+      transition: width 0.4s var(--butter), background 0.3s ease;
+    }
+    .completion-pill.all-clear .progress-fill { background: #fff; }
+
+    /* ==================== FLOATING UNDO BUTTON (5S AUTO-FADE) ==================== */
+    .undo-fab {
+      position: absolute; left: 18px; bottom: 148px; z-index: 48;
+      height: 36px; padding: 0 13px;
+      border-radius: var(--radius-pill);
+      background: var(--ink); color: var(--bg);
+      border: var(--card-border);
+      box-shadow: 0 8px 22px var(--shadow-tint);
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 700;
+      opacity: 0; transform: translateY(10px); pointer-events: none;
+      transition: opacity 0.85s ease, transform 0.45s var(--butter), bottom 0.3s var(--butter);
+    }
+    .undo-fab.low-pos { bottom: 104px; }
+    .undo-fab.show {
+      opacity: 1; transform: translateY(0); pointer-events: auto;
+      transition: opacity 0.22s ease, transform 0.28s var(--butter), bottom 0.3s var(--butter);
+    }
+
+    /* ==================== FLOATING BUBBLE & MINIMAL INPUT CAPSULE ==================== */
+    .floating-bubble {
+      position: absolute; left: 18px; right: 18px; bottom: 104px; z-index: 52;
+      background: var(--surface); color: var(--ink);
+      border: var(--card-border); border-radius: var(--radius-card);
+      box-shadow: 0 14px 36px var(--shadow-tint);
+      padding: 12px 15px; font-size: 13px; line-height: 1.5;
+      opacity: 0; transform: translateY(12px); pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.28s var(--butter);
+    }
+    .floating-bubble.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    .input-capsule-wrap {
+      position: absolute; left: 16px; right: 16px; bottom: 102px; z-index: 55;
+      opacity: 0; transform: translateY(14px); pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.26s var(--butter);
+    }
+    .input-capsule-wrap.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .input-capsule {
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 14px 36px var(--shadow-tint);
+      padding: 6px 6px 6px 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .input-capsule input {
+      flex: 1; min-width: 0; border: none; outline: none; background: transparent;
+      color: var(--ink); font-size: 14px; font-family: var(--font-main);
+    }
+
+    /* ==================== BOTTOM BAR & LIVING AI ORB ==================== */
+    .bottom-dock {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 40;
+      height: 88px; padding: 0 28px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      pointer-events: none;
+    }
+    .dock-side-btn {
+      pointer-events: auto;
+      height: 40px; padding: 0 15px;
+      border-radius: var(--radius-pill);
+      background: var(--surface); color: var(--muted);
+      border: var(--card-border);
+      box-shadow: 0 6px 18px var(--shadow-tint);
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12.5px; font-weight: 700;
+    }
+    .dock-side-btn.active {
+      background: var(--ink); color: var(--bg);
+    }
+
+    .ai-orb-wrap {
+      pointer-events: auto;
+      position: relative; top: -8px;
+      width: 68px; height: 68px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; touch-action: none;
+    }
+    .orb-halo {
+      position: absolute; inset: -14px; border-radius: 50%;
+      pointer-events: none; opacity: 0; transition: opacity 0.35s ease;
+    }
+    [data-creature="orb"] .orb-halo {
+      opacity: 1;
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+      animation: haloBreath 3s ease-in-out infinite;
+    }
+    @keyframes haloBreath {
+      0%, 100% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    .halo-spark {
+      position: absolute; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--accent); opacity: 0;
+    }
+    [data-creature="orb"] .halo-spark {
+      animation: sparkTwinkle 2.4s ease-in-out infinite;
+    }
+    @keyframes sparkTwinkle {
+      0%, 100% { opacity: 0.15; transform: translateY(0); }
+      50% { opacity: 0.95; transform: translateY(-3px); }
+    }
+
+    .orb-ripple {
+      position: absolute; inset: -4px;
+      border-radius: var(--orb-radius);
+      border: 2.5px solid var(--accent);
+      opacity: 0; pointer-events: none;
+    }
+    .ai-orb-wrap.listening .orb-ripple {
+      animation: lightDiffuse 1.05s ease-out infinite;
+    }
+    [data-skeleton="pixel"] .ai-orb-wrap.listening .orb-ripple {
+      border-radius: 0; border-width: 3px;
+      animation: pixelDiffuse 0.9s steps(5) infinite;
+    }
+    [data-skeleton="journal"] .ai-orb-wrap.listening .orb-ripple {
+      border-style: dashed;
+    }
+    [data-skeleton="terminal"] .ai-orb-wrap.listening .orb-ripple {
+      border-radius: 10px;
+    }
+    @keyframes lightDiffuse {
+      0% { transform: scale(1); opacity: 0.9; }
+      100% { transform: scale(1.95); opacity: 0; }
+    }
+    @keyframes pixelDiffuse {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+
+    .orb-body {
+      position: relative; z-index: 2;
+      width: 62px; height: 62px;
+      border-radius: var(--orb-radius);
+      display: flex; align-items: center; justify-content: center;
+      border: 2.5px solid var(--surface);
+      box-shadow: 0 12px 28px var(--shadow-tint);
+      animation: orbFloat 3.4s ease-in-out infinite;
+      transition: border-radius 0.3s ease, background 0.3s ease;
+    }
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .ai-orb-wrap.listening .orb-body {
+      animation: orbVibe 0.12s linear infinite alternate;
+    }
+    @keyframes orbVibe {
+      from { transform: translate(-1.5px, 0); }
+      to { transform: translate(1.5px, 0); }
+    }
+    .ai-orb-wrap.happy .orb-body {
+      animation: orbHop 0.45s var(--spring) 2;
+    }
+    @keyframes orbHop {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-13px); }
+    }
+    .ai-orb-wrap.shake .orb-body {
+      animation: orbShake 0.38s ease;
+    }
+    @keyframes orbShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    /* 5 Creature Skins */
+    [data-creature="orb"] .orb-body { background: radial-gradient(circle at 32% 30%, #ffffff 0%, var(--accent) 58%, #1e293b 130%); }
+    [data-creature="mochi"] .orb-body { background: #FFFDF9; border-color: var(--ink); }
+    [data-creature="soot"] .orb-body { background: #1E1E24; border-color: #3F3F46; }
+    [data-creature="pixel"] .orb-body { background: var(--accent); border-radius: 4px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+    [data-creature="ink"] .orb-body { background: linear-gradient(145deg, var(--ink), var(--accent)); }
+
+    .orb-face {
+      display: flex; align-items: center; gap: 11px;
+      transition: transform 0.12s ease-out;
+    }
+    .orb-eye {
+      width: 6px; height: 8px; border-radius: 99px; background: #fff;
+      animation: blinkEye 4.2s infinite;
+    }
+    [data-creature="mochi"] .orb-eye { background: #18181B; }
+    [data-creature="pixel"] .orb-eye { border-radius: 0; width: 7px; height: 7px; background: var(--accent-ink); }
+    @keyframes blinkEye {
+      0%, 94%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.12); }
+    }
+
+    /* ==================== CALENDAR VIEW ==================== */
+    .cal-card {
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--card-shadow);
+      padding: 13px;
+    }
+    .cal-day-cell {
+      height: 36px; border-radius: var(--radius-pill);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 12.5px; font-weight: 700; position: relative;
+      background: transparent; color: var(--ink); border: 1.5px solid transparent;
+    }
+    .cal-day-cell.is-today { border-color: var(--accent); color: var(--accent); }
+    .cal-day-cell.selected { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .cal-dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--accent); position: absolute; bottom: 4px;
+    }
+    .cal-day-cell.selected .cal-dot { background: var(--accent-ink); }
+
+    /* ==================== BOTTOM SHEETS ==================== */
+    .sheet-backdrop {
+      position: absolute; inset: 0; z-index: 75;
+      background: rgba(0,0,0,0.42); backdrop-filter: blur(4px);
+      opacity: 0; pointer-events: none; transition: opacity 0.24s ease;
+    }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .bottom-sheet {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 85;
+      max-height: 82%;
+      background: var(--surface); color: var(--ink);
+      border-top: var(--card-border);
+      border-top-left-radius: 26px; border-top-right-radius: 26px;
+      box-shadow: 0 -14px 40px var(--shadow-tint);
+      display: flex; flex-direction: column;
+      transform: translateY(106%);
+      transition: transform 0.32s var(--butter);
+    }
+    .bottom-sheet.open { transform: translateY(0); }
+    .sheet-handle {
+      width: 40px; height: 4.5px; border-radius: 99px;
+      background: var(--border); margin: 10px auto 6px; flex-shrink: 0;
+    }
+
+    /* Confetti */
+    .confetti-dot {
+      position: fixed; width: 7px; height: 7px; border-radius: 2px;
+      pointer-events: none; z-index: 120;
+      animation: confettiFly 0.85s var(--butter) forwards;
+    }
+    @keyframes confettiFly {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="iphone-shell">
+      <div class="iphone-screen" id="appRoot" data-skeleton="fluid" data-palette="cloud" data-creature="orb" data-motion="normal">
+        <!-- Dynamic Time x Style x Scene Background Canvas -->
+        <canvas id="bgCanvas"></canvas>
+
+        <!-- Dynamic Island -->
+        <div class="dynamic-island"></div>
+
+        <!-- Unified Top Notification / Alarm Banner -->
+        <div class="top-banner" id="topBanner">
+          <div class="w-9 h-9 flex items-center justify-center shrink-0" id="bannerIcon" style="background:var(--accent-soft); color:var(--accent); border-radius:var(--radius-pill)"></div>
+          <div class="flex-1 min-w-0">
+            <div class="text-[13px] font-bold truncate" id="bannerTitle">提醒</div>
+            <div class="text-[11.5px] truncate" style="color:var(--muted)" id="bannerSub"></div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0" id="bannerActions"></div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+          <span id="statusClock">09:41</span>
+          <div class="flex items-center gap-1.5">
+            <svg width="15" height="11" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+            <svg width="22" height="11" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="19" height="10" rx="3" stroke="currentColor" stroke-width="1.3"/><rect x="3" y="3" width="14" height="6" rx="1.5" fill="currentColor"/><path d="M22 4V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <!-- Minimal Top Header (Pure Icon Buttons) -->
+        <header class="top-bar">
+          <div class="flex items-baseline gap-2">
+            <span class="text-[20px] font-bold tracking-tight" id="headerDate">12月23日</span>
+            <span class="text-[12px] font-bold" style="color:var(--muted)" id="headerWeekday">周三</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="icon-btn pop-el" id="btnSkin" aria-label="皮肤">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            </button>
+            <button class="icon-btn pop-el" id="btnNotif" aria-label="提醒">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            </button>
+            <button class="icon-btn pop-el" id="btnSettings" aria-label="设置">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Unified Skin Dropdown (3-Layer Lego + Non-Repeating Blind Box + Dynamic Scene Controls) -->
+        <div class="skin-dropdown" id="skinDropdown">
+          <div class="flex items-center gap-2 mb-3">
+            <button id="btnRandomMix" class="flex-1 py-2 text-[12px] font-bold pop-el" style="background:var(--accent); color:var(--accent-ink); border-radius:var(--radius-pill)">🎲 随机盲盒</button>
+            <button id="btnFavMix" class="px-3.5 py-2 text-[12px] font-bold pop-el" style="background:var(--surface-alt); color:var(--ink); border:1.5px solid var(--border); border-radius:var(--radius-pill)">☆ 收藏搭配</button>
+          </div>
+
+          <div class="space-y-2.5">
+            <!-- Row 1: Skeleton -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-bold" style="color:var(--muted)">风格骨架</span>
+                <div class="flex gap-1">
+                  <button class="row-nav-btn" data-scroll-target="skeletonRow" data-dir="-1">‹</button>
+                  <button class="row-nav-btn" data-scroll-target="skeletonRow" data-dir="1">›</button>
+                </div>
+              </div>
+              <div class="h-scroll-row" id="skeletonRow"></div>
+            </div>
+
+            <!-- Row 2: Palette -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-bold" style="color:var(--muted)">配色盘</span>
+                <div class="flex gap-1">
+                  <button class="row-nav-btn" data-scroll-target="paletteRow" data-dir="-1">‹</button>
+                  <button class="row-nav-btn" data-scroll-target="paletteRow" data-dir="1">›</button>
+                </div>
+              </div>
+              <div class="h-scroll-row" id="paletteRow"></div>
+            </div>
+
+            <!-- Row 3: Creature -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-bold" style="color:var(--muted)">小生物</span>
+                <div class="flex gap-1">
+                  <button class="row-nav-btn" data-scroll-target="creatureRow" data-dir="-1">‹</button>
+                  <button class="row-nav-btn" data-scroll-target="creatureRow" data-dir="1">›</button>
+                </div>
+              </div>
+              <div class="h-scroll-row" id="creatureRow"></div>
+            </div>
+
+            <!-- Row 4: Dynamic Scene Background -->
+            <div class="pt-2 border-t" style="border-color:var(--border)">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-bold" style="color:var(--muted)">动态场景背景</span>
+                <div class="flex items-center gap-1.5">
+                  <button id="btnRandomScene" class="px-2 py-0.5 text-[10.5px] font-bold pop-el" style="background:var(--surface-alt); border:1px solid var(--border); border-radius:var(--radius-pill)">🎲 换场景</button>
+                  <button id="btnToggleBg" class="px-2.5 py-0.5 text-[10.5px] font-bold pop-el" style="background:var(--accent-soft); color:var(--accent); border-radius:var(--radius-pill)">已开启</button>
+                </div>
+              </div>
+              <div class="flex gap-1" id="bgTimePills"></div>
+            </div>
+
+            <!-- Row 5: Completed Task Display -->
+            <div class="flex items-center justify-between pt-2 border-t" style="border-color:var(--border)">
+              <span class="text-[11px] font-bold" style="color:var(--muted)">已完成任务</span>
+              <div class="flex gap-1">
+                <button id="btnModeVanish" class="skin-chip">完成后消失</button>
+                <button id="btnModeFade" class="skin-chip">半透明留底</button>
+              </div>
+            </div>
+
+            <!-- Row 6: Favorites -->
+            <div id="favSection" class="pt-2 border-t hidden" style="border-color:var(--border)">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-bold" style="color:var(--muted)">我的收藏（长按删除）</span>
+              </div>
+              <div class="h-scroll-row" id="favRow"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Scrollable Viewport -->
+        <main class="main-viewport" id="mainViewport"></main>
+
+        <!-- Completion Pill (Below Tasks) -->
+        <div class="completion-wrap vanished" id="completionWrap">
+          <div class="completion-pill" id="completionPill">
+            <span class="text-[11.5px] font-bold shrink-0" id="completionLabel">今日完成度</span>
+            <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+            <span class="text-[11.5px] font-bold shrink-0" style="font-family:var(--font-num)" id="progressRatio">0/0</span>
+          </div>
+        </div>
+
+        <!-- Floating Undo Button (Auto-fades after 5s) -->
+        <button class="undo-fab pop-el" id="btnUndo">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+          <span id="undoLabel">撤回</span>
+        </button>
+
+        <!-- Floating AI Speech / Conflict Bubble -->
+        <div class="floating-bubble" id="floatingBubble"></div>
+
+        <!-- Pure Minimal Input Capsule (NO Preset Buttons) -->
+        <div class="input-capsule-wrap" id="inputCapsuleWrap">
+          <div class="input-capsule">
+            <input id="aiInput" type="text" placeholder="告诉小生物你想安排什么..." autocomplete="off" />
+            <button class="w-9 h-9 flex items-center justify-center shrink-0 pop-el" style="background:var(--accent); color:var(--accent-ink); border-radius:var(--radius-pill)" id="btnSend" aria-label="发送">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation: Left Today · Center Living AI Orb · Right Calendar -->
+        <nav class="bottom-dock">
+          <button class="dock-side-btn pop-el active" id="btnTabToday">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>今日</span>
+          </button>
+
+          <div class="ai-orb-wrap" id="aiOrb" aria-label="短按输入，长按语音">
+            <div class="orb-halo" id="orbHalo">
+              <span class="halo-spark" style="top:6px; left:14px; animation-delay:0s"></span>
+              <span class="halo-spark" style="top:16px; right:8px; animation-delay:0.6s"></span>
+              <span class="halo-spark" style="bottom:10px; left:10px; animation-delay:1.2s"></span>
+              <span class="halo-spark" style="bottom:6px; right:16px; animation-delay:1.8s"></span>
+            </div>
+            <div class="orb-ripple" id="orbRipple"></div>
+            <div class="orb-body">
+              <div class="orb-face" id="orbFace">
+                <span class="orb-eye"></span>
+                <span class="orb-eye"></span>
+              </div>
+            </div>
+          </div>
+
+          <button class="dock-side-btn pop-el" id="btnTabCal">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            <span>日历</span>
+          </button>
+        </nav>
+
+        <!-- Sheet Backdrop -->
+        <div class="sheet-backdrop" id="sheetBackdrop"></div>
+
+        <!-- Task Edit & Notes Bottom Sheet (Long-press Task) -->
+        <section class="bottom-sheet" id="notesSheet">
+          <div class="sheet-handle"></div>
+          <div class="px-5 pb-3 flex items-center justify-between border-b" style="border-color:var(--border)">
+            <div class="min-w-0">
+              <div class="text-[15px] font-bold truncate" id="notesTitle">编辑日程</div>
+              <div class="text-[11px]" style="color:var(--muted)" id="notesMeta"></div>
+            </div>
+            <button id="btnCloseNotes" class="text-[12px] font-bold px-3 py-1 pop-el" style="background:var(--surface-alt); border-radius:var(--radius-pill)">取消</button>
+          </div>
+          <div class="p-5 space-y-3 overflow-y-auto">
+            <div>
+              <div class="text-[11px] font-bold mb-1" style="color:var(--muted)">名称</div>
+              <input id="editTaskTitle" type="text" placeholder="日程名称" class="w-full px-3.5 py-2 text-[13.5px] outline-none" style="background:var(--surface-alt); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius-pill); font-family:var(--font-main)" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <div class="text-[11px] font-bold mb-1" style="color:var(--muted)">日期</div>
+                <input id="editTaskDate" type="date" class="w-full px-3 py-2 text-[12.5px] outline-none" style="background:var(--surface-alt); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius-pill); font-family:var(--font-num)" />
+              </div>
+              <div>
+                <div class="text-[11px] font-bold mb-1" style="color:var(--muted)">时间</div>
+                <input id="editTaskTime" type="time" class="w-full px-3 py-2 text-[12.5px] outline-none" style="background:var(--surface-alt); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius-pill); font-family:var(--font-num)" />
+              </div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold mb-1" style="color:var(--muted)">笔记</div>
+              <textarea id="notesTextarea" rows="4" placeholder="在这里记录补充想法、清单或地点..." class="w-full p-3.5 text-[13.5px] outline-none resize-none" style="background:var(--surface-alt); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius-card); font-family:var(--font-main)"></textarea>
+            </div>
+            <button id="btnSaveNote" class="w-full py-2.5 text-[13px] font-bold pop-el" style="background:var(--accent); color:var(--accent-ink); border-radius:var(--radius-pill)">保存修改</button>
+          </div>
+        </section>
+
+        <!-- Timer / Alarm Edit Bottom Sheet (Long-press Timer/Alarm) -->
+        <section class="bottom-sheet" id="timerEditSheet">
+          <div class="sheet-handle"></div>
+          <div class="px-5 pb-3 flex items-center justify-between border-b" style="border-color:var(--border)">
+            <span class="text-[15px] font-bold">调整计时 / 闹钟</span>
+            <button id="btnCloseTimerEdit" class="text-[12px] font-bold px-3 py-1 pop-el" style="background:var(--surface-alt); border-radius:var(--radius-pill)">取消</button>
+          </div>
+          <div class="p-5 space-y-3">
+            <input id="tmEditTitle" type="text" placeholder="名称" class="w-full px-3.5 py-2.5 text-[13px] outline-none" style="background:var(--surface-alt); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius-pill)" />
+            <div id="tmEditTimerRow" class="grid grid-cols-2 gap-2.5">
+              <div>
+                <div class="text-[11px] font-bold mb-1" style="color:var(--muted)">分钟</div>
+                <input id="tmEditMin" type="number" min="0" max="600" class="w-full px-3.5 py-2 text-[13px] outline-none" style="background:var(--surface-alt); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius-pill)" />
+              </div>
+              <div>
+                <div class="text-[11px] font-bold mb-1" style="color:var(--muted)">秒</div>
+                <input id="tmEditSec" type="number" min="0" max="59" class="w-full px-3.5 py-2 text-[13px] outline-none" style="background:var(--surface-alt); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius-pill)" />
+              </div>
+            </div>
+            <div id="tmEditAlarmRow" class="hidden">
+              <div class="text-[11px] font-bold mb-1" style="color:var(--muted)">响铃时间</div>
+              <input id="tmEditTime" type="time" class="w-full px-3.5 py-2 text-[13px] outline-none" style="background:var(--surface-alt); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius-pill)" />
+            </div>
+            <button id="btnSaveTimerEdit" class="w-full py-2.5 text-[13px] font-bold pop-el" style="background:var(--accent); color:var(--accent-ink); border-radius:var(--radius-pill)">保存修改</button>
+          </div>
+        </section>
+
+        <!-- Settings Bottom Sheet -->
+        <section class="bottom-sheet" id="settingsSheet">
+          <div class="sheet-handle"></div>
+          <div class="px-5 pb-3 flex items-center justify-between border-b" style="border-color:var(--border)">
+            <span class="text-[15.5px] font-bold">设置</span>
+            <button id="btnCloseSettings" class="text-[12px] font-bold px-3 py-1 pop-el" style="background:var(--surface-alt); border-radius:var(--radius-pill)">完成</button>
+          </div>
+          <div class="p-5 space-y-5 overflow-y-auto">
+            <!-- Fixed Rules -->
+            <div>
+              <div class="text-[11.5px] font-bold mb-2" style="color:var(--muted)">固定条约</div>
+              <div class="space-y-2 mb-3" id="rulesList"></div>
+              <div class="p-3 space-y-2" style="background:var(--surface-alt); border-radius:var(--radius-card)">
+                <input id="ruleTitleInput" type="text" placeholder="添加条约，如：22:00 必须睡觉" class="w-full px-3 py-2 text-[12px] outline-none" style="background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius-pill)" />
+                <div class="grid grid-cols-3 gap-1.5">
+                  <input id="ruleStartInput" type="time" value="22:00" class="px-2 py-1.5 text-[11.5px] outline-none" style="background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius-pill)" />
+                  <input id="ruleEndInput" type="time" value="07:00" class="px-2 py-1.5 text-[11.5px] outline-none" style="background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius-pill)" />
+                  <select id="ruleLevelInput" class="px-2 py-1.5 text-[11.5px] outline-none" style="background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius-pill)">
+                    <option value="hard">绝对红线</option>
+                    <option value="soft">尽量遵守</option>
+                  </select>
+                </div>
+                <div class="flex gap-1.5">
+                  <button id="btnSaveRule" class="flex-1 py-2 text-[12px] font-bold pop-el" style="background:var(--ink); color:var(--bg); border-radius:var(--radius-pill)">添加条约</button>
+                  <button id="btnCancelRuleEdit" class="hidden px-3 py-2 text-[12px] font-bold pop-el" style="background:var(--surface); color:var(--muted); border:1px solid var(--border); border-radius:var(--radius-pill)">取消</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Google Gemini Free API -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11.5px] font-bold" style="color:var(--muted)">Google Gemini API</span>
+                <div class="flex items-center gap-2">
+                  <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-[10.5px] font-bold underline" style="color:var(--accent)">免费获取 Key ↗</a>
+                  <span id="apiStatusTag" class="text-[10px] font-bold px-2 py-0.5" style="background:var(--accent-soft); color:var(--accent); border-radius:var(--radius-pill)">模拟模式</span>
+                </div>
+              </div>
+              <div class="p-3 space-y-2" style="background:var(--surface-alt); border-radius:var(--radius-card)">
+                <input id="apiKey" type="password" placeholder="粘贴 Gemini API Key (AIza...)，留空则用本地引擎" class="w-full px-3 py-2 text-[12px] outline-none" style="background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius-pill)" />
+                <button id="btnTestApi" class="w-full py-2 text-[12px] font-bold pop-el" style="background:var(--accent); color:var(--accent-ink); border-radius:var(--radius-pill)">测试 Gemini 连接</button>
+              </div>
+            </div>
+
+            <!-- Experience Toggles -->
+            <div class="space-y-2">
+              <div class="text-[11.5px] font-bold" style="color:var(--muted)">体验设置</div>
+              <div class="px-3.5 py-2.5 flex items-center justify-between gap-2" style="background:var(--surface-alt); border-radius:var(--radius-card)">
+                <span class="text-[13px] font-bold shrink-0">语音音色</span>
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <select id="voiceSelect" class="px-2.5 py-1 text-[11.5px] font-bold outline-none" style="background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius-pill)"></select>
+                  <button id="btnPreviewVoice" class="px-2.5 py-1 text-[11px] font-bold pop-el shrink-0" style="background:var(--accent-soft); color:var(--accent); border-radius:var(--radius-pill)">试听</button>
+                </div>
+              </div>
+              <div class="px-3.5 py-2.5 flex items-center justify-between" style="background:var(--surface-alt); border-radius:var(--radius-card)">
+                <span class="text-[13px] font-bold">主题音效</span>
+                <button id="toggleSound" class="w-10 h-6 p-0.5 rounded-full transition-colors cursor-pointer" style="background:var(--accent)">
+                  <div class="w-5 h-5 rounded-full bg-white transition-transform" id="soundKnob" style="transform:translateX(16px)"></div>
+                </button>
+              </div>
+              <div class="px-3.5 py-2.5 flex items-center justify-between" style="background:var(--surface-alt); border-radius:var(--radius-card)">
+                <span class="text-[13px] font-bold">减弱动效</span>
+                <button id="toggleMotion" class="w-10 h-6 p-0.5 rounded-full transition-colors cursor-pointer" style="background:var(--border)">
+                  <div class="w-5 h-5 rounded-full bg-white transition-transform" id="motionKnob" style="transform:translateX(0)"></div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex gap-2 pb-2">
+              <button id="btnExportIcs" class="flex-1 py-2.5 text-[13px] font-bold pop-el" style="background:var(--accent); color:var(--accent-ink); border-radius:var(--radius-pill)">导出 .ics 日历</button>
+              <button id="btnResetDemo" class="px-4 py-2.5 text-[12.5px] font-bold pop-el" style="background:var(--surface-alt); color:var(--ink); border:1.5px solid var(--border); border-radius:var(--radius-pill)">清空数据</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. GENERATE CRISP APPLE TOUCH ICON FOR IPHONE HOME SCREEN
+       ========================================================= */
+    (() => {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 180; c.height = 180;
+        const ctx = c.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, 180, 180);
+        g.addColorStop(0, '#60A5FA'); g.addColorStop(1, '#3B82F6');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 180, 180);
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        ctx.beginPath(); ctx.arc(90, 90, 62, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(90, 90, 44, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#181A20';
+        ctx.beginPath(); ctx.ellipse(76, 86, 5, 8, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(104, 86, 5, 8, 0, 0, Math.PI * 2); ctx.fill();
+        document.getElementById('appleTouchIcon').href = c.toDataURL('image/png');
+      } catch {}
+    })();
+
+    /* =========================================================
+       2. CONSTANTS & ICONS
+       ========================================================= */
+    const SKELETONS = [
+      { id: 'fluid', name: '极简流体', autoCreature: 'orb' },
+      { id: 'pixel', name: '极致像素', autoCreature: 'pixel' },
+      { id: 'clay', name: '潮玩软泥', autoCreature: 'mochi' },
+      { id: 'journal', name: '纸感手账', autoCreature: 'ink' },
+      { id: 'terminal', name: '复古终端', autoCreature: 'soot' }
+    ];
+    const PALETTES = [
+      { id: 'cloud', name: '云朵白', dot: '#3B82F6' },
+      { id: 'matcha', name: '奶油抹茶', dot: '#4D8B55' },
+      { id: 'peach', name: '蜜桃气泡', dot: '#E86A4A' },
+      { id: 'lavender', name: '浅紫梦境', dot: '#7C5CFA' },
+      { id: 'paper', name: '暖纸手账', dot: '#C55A33' },
+      { id: 'midnight', name: '午夜星海', dot: '#60A5FA' },
+      { id: 'cyber', name: '赛博青光', dot: '#22D3EE' },
+      { id: 'forest', name: '暗夜森语', dot: '#6EE7B7' }
+    ];
+    const CREATURES = [
+      { id: 'orb', name: '光球' },
+      { id: 'mochi', name: '团子' },
+      { id: 'soot', name: '黑炭' },
+      { id: 'pixel', name: '像素' },
+      { id: 'ink', name: '墨滴' }
+    ];
+    const BG_SCENES = [
+      { id: 'city', name: '城市' },
+      { id: 'forest', name: '森林' },
+      { id: 'coast', name: '海岸' },
+      { id: 'mountain', name: '远山' },
+      { id: 'windmill', name: '风车' }
+    ];
+    const BG_TIMES = [
+      { id: 'auto', name: '自动' },
+      { id: 'morning', name: '晨' },
+      { id: 'day', name: '昼' },
+      { id: 'sunset', name: '暮' },
+      { id: 'night', name: '夜' }
+    ];
+
+    const ICONS = {
+      laptop: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="12" x="3" y="4" rx="2"/><line x1="2" x2="22" y1="20" y2="20"/></svg>`,
+      users: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>`,
+      coffee: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></svg>`,
+      dumbbell: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>`,
+      book: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`,
+      utensils: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`,
+      moon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+      sparkle: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>`,
+      note: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+      compass: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+      hourglass: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12v4l-4 4 4 4v4H6v-4l4-4-4-4V2zm2 2v1.2L12 9.2l4-4V4H8zm8 14v-1.2l-4-4-4 4V18h8z"/></svg>`,
+      alarmBell: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5a6 6 0 1 0-12 0v5l-2 2v1h16v-1l-2-2z"/></svg>`
+    };
+
+    function matchIcon(title) {
+      if (/睡|休息|午休/.test(title)) return 'moon';
+      if (/徒步|爬山|露营|旅行|郊游|踏青|散步/.test(title)) return 'compass';
+      if (/健身|运动|跑步|拉伸|瑜伽/.test(title)) return 'dumbbell';
+      if (/咖啡|喝水|奶茶|茶/.test(title)) return 'coffee';
+      if (/饭|餐|吃/.test(title)) return 'utensils';
+      if (/会|评审|讨论|面试|沟通/.test(title)) return 'users';
+      if (/书|读|学|复习|笔记/.test(title)) return 'book';
+      if (/写|代码|工作|设计|建模|方案/.test(title)) return 'laptop';
+      return 'sparkle';
+    }
+
+    function getDateKeyOffset(offset = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    const TODAY_KEY = getDateKeyOffset(0);
+
+    function fmtTime(mins) {
+      const m = ((mins % 1440) + 1440) % 1440;
+      return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    }
+    function fmtCountdown(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      return h > 0
+        ? `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`
+        : `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    /* =========================================================
+       3. STATE (CLEAN ZERO-DEMO PRODUCTION STATE)
+       ========================================================= */
+    const DEFAULT_STATE = {
+      skeleton: 'fluid',
+      palette: 'cloud',
+      creature: 'orb',
+      bgEnabled: true,
+      bgScene: BG_SCENES[Math.floor(Math.random() * BG_SCENES.length)].id,
+      bgTimeMode: 'auto',
+      completedMode: 'vanish',
+      soundOn: true,
+      reducedMotion: false,
+      voiceId: 'Aoede',
+      favorites: [],
+      tasks: [],
+      rules: [
+        { id: 'r1', start: 1320, end: 420, title: '必须睡觉', level: 'hard', active: true }
+      ],
+      api: { apiKey: '' }
+    };
+
+    const VOICE_OPTIONS = [
+      { id: 'Aoede', name: '温柔女声', gender: 'female' },
+      { id: 'Kore', name: '清爽知性', gender: 'female' },
+      { id: 'Leda', name: '软萌轻声', gender: 'female' },
+      { id: 'Puck', name: '活泼少年', gender: 'male' },
+      { id: 'Fenrir', name: '沉稳男声', gender: 'male' }
+    ];
+    let currentTtsAudio = null;
+
+    let state = (() => {
+      try {
+        const s6 = JSON.parse(localStorage.getItem('creature_planner_v6'));
+        if (s6) {
+          const merged = { ...structuredClone(DEFAULT_STATE), ...s6 };
+          if (!merged.api) merged.api = { apiKey: '' };
+          return merged;
+        }
+        const s5 = JSON.parse(localStorage.getItem('creature_planner_v5'));
+        if (s5) {
+          const clean = structuredClone(DEFAULT_STATE);
+          if (s5.api?.apiKey) clean.api.apiKey = s5.api.apiKey;
+          if (s5.skeleton) clean.skeleton = s5.skeleton;
+          if (s5.palette) clean.palette = s5.palette;
+          if (s5.creature) clean.creature = s5.creature;
+          if (typeof s5.bgEnabled === 'boolean') clean.bgEnabled = s5.bgEnabled;
+          if (typeof s5.soundOn === 'boolean') clean.soundOn = s5.soundOn;
+          if (Array.isArray(s5.rules) && s5.rules.length) clean.rules = s5.rules;
+          localStorage.setItem('creature_planner_v6', JSON.stringify(clean));
+          return clean;
+        }
+        return structuredClone(DEFAULT_STATE);
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    })();
+
+    let undoStack = [];
+    let undoHideTimer = null;
+    let activeView = 'today';
+    let selectedDate = TODAY_KEY;
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let completionVanished = false;
+    let editingNoteId = null;
+    let editingTimerId = null;
+    let editingRuleId = null;
+    let ringingTimerId = null;
+    let bubbleTimer = null;
+    let bannerTimer = null;
+    let pendingDraft = null;
+    let lastInputMode = 'text'; // 'text' | 'voice'
+
+    const appRoot = document.getElementById('appRoot');
+    const topBanner = document.getElementById('topBanner');
+    const skinDropdown = document.getElementById('skinDropdown');
+    const btnSkin = document.getElementById('btnSkin');
+    const completionWrap = document.getElementById('completionWrap');
+    const completionPill = document.getElementById('completionPill');
+
+    function saveState() {
+      localStorage.setItem('creature_planner_v6', JSON.stringify(state));
+    }
+
+    /* =========================================================
+       4. WEB AUDIO THEME SOUND ENGINE (5 SKELETON PROFILES)
+       ========================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+      const getCtx = () => {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      };
+      const tone = (freq, dur = 0.08, type = 'sine', vol = 0.08, delay = 0) => {
+        if (!state.soundOn) return;
+        const c = getCtx(); if (!c) return;
+        const t0 = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol, t0 + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(g); g.connect(c.destination);
+        osc.start(t0); osc.stop(t0 + dur + 0.02);
+      };
+      const waveForSkeleton = () => {
+        if (state.skeleton === 'pixel') return 'square';
+        if (state.skeleton === 'terminal') return 'sawtooth';
+        if (state.skeleton === 'journal') return 'triangle';
+        return 'sine';
+      };
+      return {
+        tap() { tone(state.skeleton === 'pixel' ? 520 : 620, 0.045, waveForSkeleton(), 0.05); },
+        check() {
+          const w = waveForSkeleton();
+          tone(523.25, 0.07, w, 0.07, 0);
+          tone(783.99, 0.11, w, 0.07, 0.06);
+        },
+        delete() {
+          const w = waveForSkeleton();
+          tone(340, 0.07, w, 0.06, 0);
+          tone(220, 0.09, w, 0.05, 0.05);
+        },
+        undo() {
+          const w = waveForSkeleton();
+          tone(440, 0.06, w, 0.06, 0);
+          tone(587.33, 0.08, w, 0.06, 0.05);
+        },
+        fanfare() {
+          const w = waveForSkeleton();
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.12, w, 0.07, i * 0.07));
+        },
+        alarm() {
+          const w = waveForSkeleton();
+          [880, 1174.66, 880, 1174.66].forEach((f, i) => tone(f, 0.14, w, 0.09, i * 0.16));
+        }
+      };
+    })();
+
+    /* =========================================================
+       5. DYNAMIC TIME x STYLE x SCENE CANVAS ENGINE
+       ========================================================= */
+    const bgCanvas = document.getElementById('bgCanvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let bgTick = 0;
+
+    function getActiveTimePeriod() {
+      if (state.bgTimeMode && state.bgTimeMode !== 'auto') return state.bgTimeMode;
+      const h = new Date().getHours();
+      if (h >= 5 && h < 11) return 'morning';
+      if (h >= 11 && h < 17) return 'day';
+      if (h >= 17 && h < 20) return 'sunset';
+      return 'night';
+    }
+
+    function resizeBgCanvas() {
+      const rect = appRoot.getBoundingClientRect();
+      const dpr = state.skeleton === 'pixel' ? 0.45 : Math.min(window.devicePixelRatio || 1, 2);
+      bgCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      bgCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      bgCanvas.style.imageRendering = state.skeleton === 'pixel' ? 'pixelated' : 'auto';
+    }
+    window.addEventListener('resize', resizeBgCanvas);
+
+    function drawDynamicBackground() {
+      if (!state.bgEnabled) {
+        bgCanvas.style.opacity = '0';
+        requestAnimationFrame(drawDynamicBackground);
+        return;
+      }
+      bgCanvas.style.opacity = '1';
+      if (!state.reducedMotion) bgTick += 0.012;
+
+      const w = bgCanvas.width, h = bgCanvas.height;
+      const cs = getComputedStyle(appRoot);
+      const accent = cs.getPropertyValue('--accent').trim() || '#3B82F6';
+      const ink = cs.getPropertyValue('--ink').trim() || '#181A20';
+      const period = getActiveTimePeriod();
+      const sk = state.skeleton;
+      const scene = state.bgScene || 'city';
+
+      bgCtx.clearRect(0, 0, w, h);
+
+      // Subtle sky tint by time of day
+      const skyGrad = bgCtx.createLinearGradient(0, 0, 0, h);
+      if (period === 'morning') {
+        skyGrad.addColorStop(0, 'rgba(253, 186, 116, 0.14)');
+        skyGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      } else if (period === 'sunset') {
+        skyGrad.addColorStop(0, 'rgba(244, 114, 182, 0.15)');
+        skyGrad.addColorStop(0.55, 'rgba(251, 146, 60, 0.10)');
+        skyGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      } else if (period === 'night') {
+        skyGrad.addColorStop(0, 'rgba(30, 41, 59, 0.22)');
+        skyGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      } else {
+        skyGrad.addColorStop(0, 'rgba(96, 165, 250, 0.10)');
+        skyGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      }
+      bgCtx.fillStyle = skyGrad;
+      bgCtx.fillRect(0, 0, w, h);
+
+      // Stars at night or sun/moon orb
+      bgCtx.save();
+      if (period === 'night') {
+        bgCtx.fillStyle = accent;
+        for (let i = 0; i < 18; i++) {
+          const sx = ((i * 73.1) % 1) * w;
+          const sy = ((i * 29.7) % 0.45) * h + h * 0.06;
+          const a = 0.2 + 0.45 * Math.abs(Math.sin(bgTick * 1.4 + i));
+          bgCtx.globalAlpha = a;
+          const r = sk === 'pixel' ? 2 : 1.6;
+          bgCtx.fillRect(sx, sy, r, r);
+        }
+      } else {
+        bgCtx.globalAlpha = 0.16;
+        bgCtx.fillStyle = period === 'sunset' ? '#FB923C' : accent;
+        const ox = w * 0.78, oy = h * (period === 'sunset' ? 0.28 : 0.18);
+        bgCtx.beginPath();
+        bgCtx.arc(ox, oy, w * 0.085, 0, Math.PI * 2);
+        bgCtx.fill();
+      }
+      bgCtx.restore();
+
+      // Horizon & Scene Silhouettes
+      const baseY = h * 0.92;
+      bgCtx.save();
+      bgCtx.fillStyle = ink;
+      bgCtx.strokeStyle = ink;
+      bgCtx.globalAlpha = sk === 'journal' || sk === 'terminal' ? 0.14 : 0.09;
+      bgCtx.lineWidth = sk === 'clay' ? 2.5 : 1.4;
+      if (sk === 'journal') bgCtx.setLineDash([4, 4]);
+
+      const fillOrStroke = () => {
+        if (sk === 'journal' || sk === 'terminal') bgCtx.stroke();
+        else bgCtx.fill();
+      };
+
+      if (scene === 'city') {
+        const bldgs = [0.06, 0.18, 0.30, 0.45, 0.58, 0.72, 0.84];
+        const heights = [0.16, 0.26, 0.19, 0.30, 0.21, 0.25, 0.15];
+        bldgs.forEach((bx, i) => {
+          const bw = w * 0.11, bh = h * heights[i];
+          const x = w * bx, y = baseY - bh;
+          bgCtx.beginPath();
+          bgCtx.rect(x, y, bw, bh + h * 0.1);
+          fillOrStroke();
+          if (period === 'night' || period === 'sunset') {
+            bgCtx.save();
+            bgCtx.fillStyle = accent;
+            bgCtx.globalAlpha = 0.32;
+            for (let wy = y + 10; wy < baseY - 12; wy += 16) {
+              for (let wx = x + 6; wx < x + bw - 8; wx += 11) {
+                if ((wx + wy + i) % 3 !== 0) bgCtx.fillRect(wx, wy, 4, 6);
+              }
+            }
+            bgCtx.restore();
+          }
+        });
+      } else if (scene === 'forest') {
+        for (let i = 0; i < 8; i++) {
+          const tx = w * (0.05 + i * 0.13);
+          const th = h * (0.14 + (i % 3) * 0.05);
+          bgCtx.beginPath();
+          bgCtx.moveTo(tx, baseY - th);
+          bgCtx.lineTo(tx - w * 0.065, baseY + h * 0.08);
+          bgCtx.lineTo(tx + w * 0.065, baseY + h * 0.08);
+          bgCtx.closePath();
+          fillOrStroke();
+        }
+        if (period === 'night') {
+          bgCtx.fillStyle = accent;
+          for (let i = 0; i < 7; i++) {
+            const fx = w * (0.1 + i * 0.13) + Math.sin(bgTick + i) * 14;
+            const fy = baseY - 30 - (i % 3) * 28 + Math.cos(bgTick * 1.3 + i) * 8;
+            bgCtx.globalAlpha = 0.25 + 0.4 * Math.abs(Math.sin(bgTick * 2 + i));
+            bgCtx.beginPath(); bgCtx.arc(fx, fy, 2.2, 0, Math.PI * 2); bgCtx.fill();
+          }
+        }
+      } else if (scene === 'coast') {
+        bgCtx.beginPath();
+        bgCtx.moveTo(0, baseY - h * 0.06);
+        for (let x = 0; x <= w; x += 20) {
+          bgCtx.lineTo(x, baseY - h * 0.05 + Math.sin(x * 0.025 + bgTick * 1.8) * 5);
+        }
+        bgCtx.lineTo(w, h); bgCtx.lineTo(0, h); bgCtx.closePath();
+        fillOrStroke();
+        // Lighthouse
+        const lx = w * 0.78, ly = baseY - h * 0.22;
+        bgCtx.beginPath();
+        bgCtx.rect(lx - 8, ly, 16, h * 0.18);
+        fillOrStroke();
+        if (period === 'night' || period === 'sunset') {
+          bgCtx.save();
+          bgCtx.fillStyle = accent;
+          bgCtx.globalAlpha = 0.18;
+          const beamSpread = Math.sin(bgTick * 1.2) * 0.35;
+          bgCtx.beginPath();
+          bgCtx.moveTo(lx, ly + 4);
+          bgCtx.lineTo(lx - w * 0.55, ly - 35 + beamSpread * 80);
+          bgCtx.lineTo(lx - w * 0.55, ly + 40 + beamSpread * 80);
+          bgCtx.closePath();
+          bgCtx.fill();
+          bgCtx.restore();
+        }
+      } else if (scene === 'mountain') {
+        bgCtx.beginPath();
+        bgCtx.moveTo(0, h);
+        bgCtx.lineTo(0, baseY - h * 0.10);
+        bgCtx.lineTo(w * 0.26, baseY - h * 0.27);
+        bgCtx.lineTo(w * 0.52, baseY - h * 0.13);
+        bgCtx.lineTo(w * 0.78, baseY - h * 0.30);
+        bgCtx.lineTo(w, baseY - h * 0.14);
+        bgCtx.lineTo(w, h);
+        bgCtx.closePath();
+        fillOrStroke();
+      } else {
+        // Windmill
+        bgCtx.beginPath();
+        bgCtx.moveTo(0, h);
+        bgCtx.quadraticCurveTo(w * 0.5, baseY - h * 0.14, w, baseY - h * 0.05);
+        bgCtx.lineTo(w, h);
+        bgCtx.closePath();
+        fillOrStroke();
+        const wx = w * 0.68, wy = baseY - h * 0.22;
+        bgCtx.beginPath();
+        bgCtx.moveTo(wx - 7, wy); bgCtx.lineTo(wx + 7, wy);
+        bgCtx.lineTo(wx + 12, baseY); bgCtx.lineTo(wx - 12, baseY);
+        bgCtx.closePath();
+        fillOrStroke();
+        bgCtx.save();
+        bgCtx.translate(wx, wy);
+        bgCtx.rotate(bgTick * 0.7);
+        bgCtx.globalAlpha = 0.22;
+        bgCtx.lineWidth = 2.5;
+        for (let b = 0; b < 4; b++) {
+          bgCtx.rotate(Math.PI / 2);
+          bgCtx.beginPath(); bgCtx.moveTo(0, 0); bgCtx.lineTo(0, -w * 0.13); bgCtx.stroke();
+        }
+        bgCtx.restore();
+      }
+      bgCtx.restore();
+
+      requestAnimationFrame(drawDynamicBackground);
+    }
+
+    /* =========================================================
+       6. VOICE SYNTHESIS (GEMINI 2.5 TTS + NATURAL FALLBACK)
+       ========================================================= */
+    function pcm16ToWavBlobUrl(base64Pcm, sampleRate = 24000) {
+      const bin = atob(base64Pcm);
+      const pcmLen = bin.length;
+      const buf = new ArrayBuffer(44 + pcmLen);
+      const view = new DataView(buf);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + pcmLen, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, pcmLen, true);
+      const bytes = new Uint8Array(buf, 44);
+      for (let i = 0; i < pcmLen; i++) bytes[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+    }
+
+    function pickBestLocalVoice(voiceId) {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const zh = voices.filter(v => /zh|cmn/i.test(v.lang));
+      if (!zh.length) return null;
+      const meta = VOICE_OPTIONS.find(v => v.id === voiceId) || VOICE_OPTIONS[0];
+      const wantMale = meta.gender === 'male';
+      const scored = zh.map(v => {
+        let s = 0;
+        if (/natural|neural|online|premium|enhanced|siri/i.test(v.name)) s += 10;
+        if (/xiaoxiao|xiaoyi|tingting|meijia|yunxi|yunjian|google/i.test(v.name)) s += 6;
+        if (wantMale && /yunxi|yunjian|yunyang|kangkang|male|男/i.test(v.name)) s += 8;
+        if (!wantMale && /xiaoxiao|xiaoyi|tingting|yaoyao|female|女/i.test(v.name)) s += 8;
+        return { v, s };
+      }).sort((a, b) => b.s - a.s);
+      return scored[0].v;
+    }
+
+    function speakLocalFallback(plain) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(plain);
+        u.lang = 'zh-CN';
+        const best = pickBestLocalVoice(state.voiceId);
+        if (best) u.voice = best;
+        u.rate = 1.08;
+        u.pitch = 1.0;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    async function speakReply(text, force = false) {
+      if ((!force && lastInputMode !== 'voice') || !text) return;
+      const plain = text.replace(/<[^>]+>/g, '').trim();
+      if (!plain) return;
+      if (currentTtsAudio) {
+        try { currentTtsAudio.pause(); } catch {}
+        currentTtsAudio = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+      const key = (state.api?.apiKey || '').trim();
+      const voiceName = state.voiceId || 'Aoede';
+      try {
+        const ttsUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(key)}`;
+        const res = await fetch(ttsUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `请用自然、轻松、简短的中文口语直接念出这句话，不要额外加字：${plain}` }] }],
+            generationConfig: {
+              responseModalities: ['AUDIO'],
+              speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
+            }
+          })
+        });
+        if (!res.ok) throw new Error('TTS HTTP ' + res.status);
+        const data = await res.json();
+        const inline = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+        if (!inline?.data) throw new Error('No audio data');
+        const mime = inline.mimeType || 'audio/L16;rate=24000';
+        const rateMatch = mime.match(/rate=(\d+)/);
+        const rate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+        const audioUrl = /L16|pcm/i.test(mime)
+          ? pcm16ToWavBlobUrl(inline.data, rate)
+          : `data:${mime};base64,${inline.data}`;
+        const audio = new Audio(audioUrl);
+        currentTtsAudio = audio;
+        audio.onended = () => { if (audioUrl.startsWith('blob:')) URL.revokeObjectURL(audioUrl); };
+        await audio.play();
+      } catch {
+        speakLocalFallback(plain);
+      }
+    }
+
+    /* =========================================================
+       7. 3-LAYER LEGO SKIN SYSTEM & UNDO / BANNERS
+       ========================================================= */
+    function isCurrentMixFavorited() {
+      return state.favorites.some(f =>
+        f.skeleton === state.skeleton && f.palette === state.palette && f.creature === state.creature
+      );
+    }
+
+    function applyTheme() {
+      appRoot.dataset.skeleton = state.skeleton;
+      appRoot.dataset.palette = state.palette;
+      appRoot.dataset.creature = state.creature;
+      appRoot.dataset.motion = state.reducedMotion ? 'reduced' : 'normal';
+      resizeBgCanvas();
+      renderSkinDrawer();
+      syncSettingsUI();
+    }
+
+    function renderSkinDrawer() {
+      document.getElementById('skeletonRow').innerHTML = SKELETONS.map(s =>
+        `<button onclick="setSkeleton('${s.id}')" class="skin-chip ${state.skeleton === s.id ? 'active' : ''}">${s.name}</button>`
+      ).join('');
+
+      document.getElementById('paletteRow').innerHTML = PALETTES.map(p =>
+        `<button onclick="setPalette('${p.id}')" class="skin-chip ${state.palette === p.id ? 'active' : ''}">
+          <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${p.dot}"></span>${p.name}
+        </button>`
+      ).join('');
+
+      document.getElementById('creatureRow').innerHTML = CREATURES.map(c =>
+        `<button onclick="setCreature('${c.id}')" class="skin-chip ${state.creature === c.id ? 'active' : ''}">${c.name}</button>`
+      ).join('');
+
+      const btnBg = document.getElementById('btnToggleBg');
+      btnBg.textContent = state.bgEnabled ? '已开启' : '已关闭';
+      btnBg.style.background = state.bgEnabled ? 'var(--accent-soft)' : 'var(--surface-alt)';
+      btnBg.style.color = state.bgEnabled ? 'var(--accent)' : 'var(--muted)';
+
+      document.getElementById('bgTimePills').innerHTML = BG_TIMES.map(t =>
+        `<button onclick="setBgTime('${t.id}')" class="flex-1 py-1 text-[10.5px] font-bold pop-el" style="border-radius:var(--radius-pill); background:${state.bgTimeMode === t.id ? 'var(--accent)' : 'var(--surface-alt)'}; color:${state.bgTimeMode === t.id ? 'var(--accent-ink)' : 'var(--muted)'}">${t.name}</button>`
+      ).join('');
+
+      document.getElementById('btnModeVanish').classList.toggle('active', state.completedMode === 'vanish');
+      document.getElementById('btnModeFade').classList.toggle('active', state.completedMode === 'fade');
+
+      const favBtn = document.getElementById('btnFavMix');
+      const isFav = isCurrentMixFavorited();
+      favBtn.textContent = isFav ? '★ 取消收藏' : '☆ 收藏搭配';
+      favBtn.style.borderColor = isFav ? 'var(--accent)' : 'var(--border)';
+      favBtn.style.color = isFav ? 'var(--accent)' : 'var(--ink)';
+
+      const favSec = document.getElementById('favSection');
+      const favRow = document.getElementById('favRow');
+      if (state.favorites.length > 0) {
+        favSec.classList.remove('hidden');
+        favRow.innerHTML = state.favorites.map((f, idx) => `
+          <button class="skin-chip fav-chip" data-fav-idx="${idx}">${f.label}</button>
+        `).join('');
+        favRow.querySelectorAll('.fav-chip').forEach(el => {
+          const idx = Number(el.dataset.favIdx);
+          let holdT = null, deleted = false;
+          el.addEventListener('pointerdown', () => {
+            deleted = false;
+            holdT = setTimeout(() => {
+              deleted = true;
+              state.favorites.splice(idx, 1);
+              saveState(); SoundFX.delete(); renderSkinDrawer();
+            }, 500);
+          });
+          const endHold = () => clearTimeout(holdT);
+          el.addEventListener('pointerup', () => {
+            endHold();
+            if (!deleted && state.favorites[idx]) {
+              const f = state.favorites[idx];
+              state.skeleton = f.skeleton; state.palette = f.palette; state.creature = f.creature;
+              if (f.bgScene) state.bgScene = f.bgScene;
+              saveState(); SoundFX.tap(); applyTheme();
+            }
+          });
+          el.addEventListener('pointerleave', endHold);
+          el.addEventListener('pointercancel', endHold);
+        });
+      } else {
+        favSec.classList.add('hidden');
+      }
+    }
+
+    function initHorizontalScrollRows() {
+      document.querySelectorAll('.h-scroll-row').forEach(row => {
+        row.addEventListener('wheel', (e) => {
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            e.preventDefault();
+            row.scrollLeft += e.deltaY;
+          }
+        }, { passive: false });
+
+        let isDown = false, startX = 0, scrollL = 0;
+        row.addEventListener('mousedown', (e) => {
+          isDown = true; row.classList.add('grabbing');
+          startX = e.pageX - row.offsetLeft; scrollL = row.scrollLeft;
+        });
+        const stopDrag = () => { isDown = false; row.classList.remove('grabbing'); };
+        row.addEventListener('mouseup', stopDrag);
+        row.addEventListener('mouseleave', stopDrag);
+        row.addEventListener('mousemove', (e) => {
+          if (!isDown) return;
+          e.preventDefault();
+          row.scrollLeft = scrollL - (e.pageX - row.offsetLeft - startX);
+        });
+      });
+
+      document.querySelectorAll('[data-scroll-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const el = document.getElementById(btn.dataset.scrollTarget);
+          if (el) el.scrollBy({ left: Number(btn.dataset.dir) * 120, behavior: 'smooth' });
+        });
+      });
+    }
+
+    window.setSkeleton = (id) => {
+      state.skeleton = id;
+      const sk = SKELETONS.find(s => s.id === id);
+      if (sk) state.creature = sk.autoCreature;
+      saveState(); SoundFX.tap(); applyTheme();
+    };
+    window.setPalette = (id) => { state.palette = id; saveState(); SoundFX.tap(); applyTheme(); };
+    window.setCreature = (id) => { state.creature = id; saveState(); SoundFX.tap(); applyTheme(); };
+    window.setBgTime = (id) => { state.bgTimeMode = id; saveState(); SoundFX.tap(); applyTheme(); };
+
+    function pickDifferent(arr, currentId) {
+      const pool = arr.filter(x => x.id !== currentId);
+      return pool[Math.floor(Math.random() * pool.length)].id;
+    }
+
+    btnSkin.addEventListener('click', () => {
+      const open = skinDropdown.classList.toggle('open');
+      btnSkin.classList.toggle('active', open);
+      SoundFX.tap();
+      if (open) renderSkinDrawer();
+    });
+
+    document.getElementById('btnRandomMix').addEventListener('click', () => {
+      state.skeleton = pickDifferent(SKELETONS, state.skeleton);
+      state.palette = pickDifferent(PALETTES, state.palette);
+      state.creature = pickDifferent(CREATURES, state.creature);
+      state.bgScene = pickDifferent(BG_SCENES, state.bgScene);
+      saveState(); SoundFX.check(); applyTheme();
+    });
+
+    document.getElementById('btnRandomScene').addEventListener('click', () => {
+      state.bgScene = pickDifferent(BG_SCENES, state.bgScene);
+      state.bgEnabled = true;
+      saveState(); SoundFX.tap(); applyTheme();
+    });
+
+    document.getElementById('btnToggleBg').addEventListener('click', () => {
+      state.bgEnabled = !state.bgEnabled;
+      saveState(); SoundFX.tap(); applyTheme();
+    });
+
+    document.getElementById('btnModeVanish').addEventListener('click', () => {
+      state.completedMode = 'vanish'; saveState(); SoundFX.tap(); renderSkinDrawer(); renderAll();
+    });
+    document.getElementById('btnModeFade').addEventListener('click', () => {
+      state.completedMode = 'fade'; saveState(); SoundFX.tap(); renderSkinDrawer(); renderAll();
+    });
+
+    document.getElementById('btnFavMix').addEventListener('click', () => {
+      const idx = state.favorites.findIndex(f =>
+        f.skeleton === state.skeleton && f.palette === state.palette && f.creature === state.creature
+      );
+      if (idx >= 0) {
+        state.favorites.splice(idx, 1);
+        SoundFX.delete();
+      } else {
+        const skName = SKELETONS.find(s => s.id === state.skeleton)?.name.slice(0, 2) || '风';
+        const paName = PALETTES.find(p => p.id === state.palette)?.name.slice(0, 2) || '色';
+        state.favorites.push({
+          skeleton: state.skeleton, palette: state.palette, creature: state.creature, bgScene: state.bgScene,
+          label: `${skName}·${paName}`
+        });
+        SoundFX.check();
+      }
+      saveState(); renderSkinDrawer();
+    });
+
+    function showUndoTemporarily() {
+      updateUndoButton(true);
+      clearTimeout(undoHideTimer);
+      undoHideTimer = setTimeout(() => {
+        document.getElementById('btnUndo').classList.remove('show');
+      }, 5000);
+    }
+
+    function pushUndoSnapshot() {
+      undoStack.push(JSON.stringify(state.tasks));
+      if (undoStack.length > 20) undoStack.shift();
+      showUndoTemporarily();
+    }
+
+    function updateUndoButton(forceShow = false) {
+      const btn = document.getElementById('btnUndo');
+      const label = document.getElementById('undoLabel');
+      btn.classList.toggle('low-pos', completionWrap.classList.contains('vanished'));
+      if (undoStack.length > 0 && activeView === 'today') {
+        label.textContent = undoStack.length > 1 ? `撤回 (${undoStack.length})` : '撤回';
+        if (forceShow) btn.classList.add('show');
+      } else {
+        clearTimeout(undoHideTimer);
+        btn.classList.remove('show');
+      }
+    }
+
+    document.getElementById('btnUndo').addEventListener('click', () => {
+      if (undoStack.length === 0) return;
+      state.tasks = JSON.parse(undoStack.pop());
+      completionVanished = false;
+      saveState(); SoundFX.undo(); renderAll();
+      if (undoStack.length > 0) showUndoTemporarily();
+      else updateUndoButton(false);
+    });
+
+    function showBanner(title, sub, iconKey = 'sparkle', persist = false, actionsHtml = '') {
+      document.getElementById('bannerIcon').innerHTML = ICONS[iconKey] || ICONS.sparkle;
+      document.getElementById('bannerTitle').textContent = title;
+      document.getElementById('bannerSub').textContent = sub;
+      document.getElementById('bannerActions').innerHTML = actionsHtml;
+      topBanner.classList.add('show');
+      clearTimeout(bannerTimer);
+      if (!persist) bannerTimer = setTimeout(() => topBanner.classList.remove('show'), 3200);
+    }
+
+    function spawnConfetti(anchorEl, count = 16) {
+      if (state.reducedMotion) return;
+      const r = anchorEl.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const colors = ['#10B981', '#3B82F6', '#F59E0B', '#EC4899', '#8B5CF6'];
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'confetti-dot';
+        dot.style.left = `${cx}px`; dot.style.top = `${cy}px`;
+        dot.style.background = colors[i % colors.length];
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const dist = 36 + Math.random() * 54;
+        dot.style.setProperty('--tx', `${Math.round(Math.cos(ang) * dist)}px`);
+        dot.style.setProperty('--ty', `${Math.round(Math.sin(ang) * dist - 16)}px`);
+        dot.style.setProperty('--rot', `${Math.round(Math.random() * 360)}deg`);
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 900);
+      }
+    }
+
+    /* =========================================================
+       8. TASKS, TIMERS, ALARMS & 1:1 FINGER-FOLLOWING SWIPE
+       ========================================================= */
+    const mainViewport = document.getElementById('mainViewport');
+
+    function getDayItems(dateKey) {
+      return state.tasks.filter(t => t.date === dateKey).sort((a, b) => (a.time || 0) - (b.time || 0));
+    }
+
+    function renderAll() {
+      const now = new Date();
+      const wds = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      document.getElementById('headerDate').textContent = `${now.getMonth() + 1}月${now.getDate()}日`;
+      document.getElementById('headerWeekday').textContent = wds[now.getDay()];
+      document.getElementById('btnTabToday').classList.toggle('active', activeView === 'today');
+      document.getElementById('btnTabCal').classList.toggle('active', activeView === 'calendar');
+
+      if (activeView === 'today') {
+        renderTaskList(TODAY_KEY, mainViewport);
+        updateCompletionPill(TODAY_KEY, false);
+      } else {
+        completionWrap.classList.add('vanished');
+        updateUndoButton(false);
+        renderCalendarView();
+      }
+    }
+
+    function renderTaskList(dateKey, container) {
+      const items = getDayItems(dateKey);
+      const visible = state.completedMode === 'vanish' ? items.filter(t => !t.done) : items;
+      const regularTasks = visible.filter(t => t.kind === 'task');
+      const timerItems = visible.filter(t => t.kind === 'timer' || t.kind === 'alarm');
+      const checkGlyph = state.skeleton === 'pixel' ? '■' : '✓';
+
+      if (regularTasks.length === 0 && timerItems.length === 0) {
+        container.innerHTML = `
+          <div class="flex flex-col items-center justify-center text-center py-16 px-6">
+            <div class="text-[13.5px] font-bold" style="color:var(--muted)">今天还没有安排</div>
+            <div class="text-[11.5px] mt-1.5" style="color:var(--muted); opacity:0.75">短按小生物输入 · 长按语音直接排程</div>
+          </div>`;
+        return;
+      }
+
+      const regularHtml = regularTasks.map(t => {
+        const fadedClass = (t.done && state.completedMode === 'fade') ? 'faded-done' : '';
+        const hasNote = t.note && t.note.trim().length > 0;
+        const iconKey = matchIcon(t.title);
+        return `
+          <div class="task-swipe-shell" id="shell_${t.id}">
+            <div class="swipe-bg">
+              <span class="swipe-action-label" data-dir="right">删除 ✕</span>
+              <span class="swipe-action-label" data-dir="left">完成 ✓</span>
+            </div>
+            <div class="task-card-inner ${fadedClass}" data-task-id="${t.id}" data-kind="task">
+              <div class="check-hit-area" data-check-id="${t.id}">
+                <div class="check-box ${t.done ? 'checked' : ''}">${t.done ? checkGlyph : ''}</div>
+              </div>
+              <div class="w-9 h-9 flex items-center justify-center shrink-0" style="background:var(--accent-soft); color:var(--accent); border-radius:var(--radius-pill)">
+                ${ICONS[iconKey]}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="text-[14.5px] font-bold truncate ${t.done ? 'line-through' : ''}">${t.title}</div>
+                <div class="text-[11.5px] font-semibold mt-0.5 flex items-center gap-1.5" style="color:var(--muted); font-family:var(--font-num)">
+                  <span>${fmtTime(t.time)}</span>
+                  ${hasNote ? `<span class="inline-flex items-center" style="color:var(--accent)">${ICONS.note}</span>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      const timersHtml = timerItems.length > 0 ? `
+        <div class="timers-section-divider"><span>计时与闹钟</span></div>
+        ${timerItems.map(t => {
+          const fadedClass = (t.done && state.completedMode === 'fade') ? 'faded-done' : '';
+          const isTimer = t.kind === 'timer';
+          const pct = isTimer && t.totalSec > 0 ? Math.round(((t.totalSec - t.remainSec) / t.totalSec) * 100) : 0;
+          const displayClock = isTimer ? fmtCountdown(t.remainSec) : fmtTime(t.time);
+          return `
+            <div class="task-swipe-shell timer-swipe-shell" id="shell_${t.id}">
+              <div class="swipe-bg">
+                <span class="swipe-action-label" data-dir="right">删除 ✕</span>
+                <span class="swipe-action-label" data-dir="left">完成 ✓</span>
+              </div>
+              <div class="task-card-inner timer-card-inner ${t.ringing ? 'ringing' : ''} ${fadedClass}" data-task-id="${t.id}" data-kind="${t.kind}">
+                <div class="timer-badge">${isTimer ? ICONS.hourglass : ICONS.alarmBell}</div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[12.5px] font-bold truncate">${t.title}</span>
+                    <span class="text-[13px] font-bold shrink-0" style="font-family:var(--font-num); color:var(--accent)" id="tm_clock_${t.id}">${displayClock}</span>
+                  </div>
+                  ${isTimer ? `<div class="timer-bar-track"><div class="timer-bar-fill" id="tm_bar_${t.id}" style="width:${pct}%"></div></div>` : `<div class="text-[10.5px] mt-0.5" style="color:var(--muted)">定时闹钟 · 长按调整</div>`}
+                </div>
+                ${isTimer ? `
+                  <button class="tm-ctrl px-2.5 py-1 text-[11px] font-bold pop-el shrink-0" data-tm-toggle="${t.id}" style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-pill)">
+                    ${t.running ? '暂停' : (t.remainSec === 0 ? '重置' : '开始')}
+                  </button>` : ''}
+              </div>
+            </div>`;
+        }).join('')}
+      ` : '';
+
+      container.innerHTML = regularHtml + timersHtml;
+
+      // Bind Checkboxes
+      container.querySelectorAll('.check-hit-area').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          completeTask(el.dataset.checkId, el);
+        });
+      });
+
+      // Bind Timer Controls
+      container.querySelectorAll('[data-tm-toggle]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const t = state.tasks.find(x => x.id === btn.dataset.tmToggle);
+          if (!t) return;
+          if (t.remainSec === 0) { t.remainSec = t.totalSec; t.ringing = false; t.running = true; }
+          else { t.running = !t.running; t.ringing = false; }
+          SoundFX.tap(); saveState(); renderAll();
+        });
+      });
+
+      // Bind 1:1 Pointer-Following Swipe + Long-Press
+      container.querySelectorAll('.task-card-inner').forEach(card => {
+        const id = card.dataset.taskId;
+        const shell = card.parentElement;
+        const swipeBg = shell.querySelector('.swipe-bg');
+        const leftLbl = shell.querySelector('[data-dir="left"]');
+        const rightLbl = shell.querySelector('[data-dir="right"]');
+        let startX = 0, startY = 0, rawDx = 0, dragging = false, wasArmed = false, lpTimer = null;
+
+        card.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('.check-hit-area, .tm-ctrl')) return;
+          startX = e.clientX; startY = e.clientY; rawDx = 0; dragging = false; wasArmed = false;
+          card.setPointerCapture(e.pointerId);
+          lpTimer = setTimeout(() => {
+            if (!dragging) {
+              if (navigator.vibrate) navigator.vibrate(15);
+              SoundFX.tap();
+              if (card.dataset.kind === 'timer' || card.dataset.kind === 'alarm') openTimerEditSheet(id);
+              else openNotesSheet(id);
+            }
+          }, 450);
+        });
+
+        card.addEventListener('pointermove', (e) => {
+          if (!card.hasPointerCapture(e.pointerId)) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (!dragging && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+            clearTimeout(lpTimer);
+            if (Math.abs(dx) > Math.abs(dy)) {
+              dragging = true;
+              card.classList.add('dragging');
+            }
+          }
+          if (dragging) {
+            rawDx = dx;
+            const abs = Math.abs(dx);
+            const displayDx = abs <= 160 ? dx : Math.sign(dx) * (160 + (abs - 160) * 0.25);
+            card.style.transform = `translateX(${Math.round(displayDx)}px)`;
+
+            if (swipeBg) {
+              swipeBg.style.opacity = String(Math.min(1, abs / 18));
+              swipeBg.style.background = dx < 0 ? 'var(--ok)' : 'var(--danger)';
+            }
+
+            const armed = abs >= 76;
+            if (armed !== wasArmed) {
+              wasArmed = armed;
+              if (armed) { if (navigator.vibrate) navigator.vibrate(12); SoundFX.tap(); }
+            }
+
+            if (dx < 0) {
+              if (leftLbl) {
+                leftLbl.style.opacity = String(Math.min(1, abs / 44));
+                leftLbl.style.transform = `translateX(${Math.round(Math.max(0, 26 - abs * 0.28))}px)`;
+                leftLbl.classList.toggle('armed', armed);
+              }
+              if (rightLbl) { rightLbl.style.opacity = '0'; rightLbl.classList.remove('armed'); }
+            } else {
+              if (rightLbl) {
+                rightLbl.style.opacity = String(Math.min(1, abs / 44));
+                rightLbl.style.transform = `translateX(${Math.round(-Math.max(0, 26 - abs * 0.28))}px)`;
+                rightLbl.classList.toggle('armed', armed);
+              }
+              if (leftLbl) { leftLbl.style.opacity = '0'; leftLbl.classList.remove('armed'); }
+            }
+          }
+        });
+
+        const finish = (e) => {
+          clearTimeout(lpTimer);
+          if (card.hasPointerCapture(e.pointerId)) card.releasePointerCapture(e.pointerId);
+          card.classList.remove('dragging');
+          if (leftLbl) leftLbl.classList.remove('armed');
+          if (rightLbl) rightLbl.classList.remove('armed');
+
+          if (dragging) {
+            if (rawDx <= -76) {
+              card.style.transform = 'translateX(-115%)';
+              setTimeout(() => completeTask(id, card), 170);
+            } else if (rawDx >= 76) {
+              card.style.transform = 'translateX(115%)';
+              setTimeout(() => deleteTask(id), 170);
+            } else {
+              card.style.transform = '';
+              if (swipeBg) swipeBg.style.opacity = '0';
+              if (leftLbl) leftLbl.style.opacity = '0';
+              if (rightLbl) rightLbl.style.opacity = '0';
+            }
+          }
+          dragging = false;
+        };
+        card.addEventListener('pointerup', finish);
+        card.addEventListener('pointercancel', finish);
+      });
+    }
+
+    function completeTask(id, anchorEl) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      pushUndoSnapshot();
+      t.done = !t.done;
+      t.running = false; t.ringing = false;
+      saveState();
+      if (t.done) {
+        SoundFX.check();
+        if (anchorEl) spawnConfetti(anchorEl, 10);
+        triggerOrbReaction('happy');
+      } else {
+        SoundFX.tap();
+      }
+      renderAll();
+      if (t.done && activeView === 'today') updateCompletionPill(TODAY_KEY, true);
+    }
+
+    function deleteTask(id) {
+      pushUndoSnapshot();
+      state.tasks = state.tasks.filter(x => x.id !== id);
+      saveState(); SoundFX.delete(); renderAll();
+    }
+
+    function updateCompletionPill(dateKey, justCompleted = false) {
+      const regularTasks = getDayItems(dateKey).filter(t => t.kind === 'task');
+      const total = regularTasks.length;
+      const done = regularTasks.filter(t => t.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      if (total === 0) {
+        completionWrap.classList.add('vanished');
+        updateUndoButton(false);
+        return;
+      }
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('progressRatio').textContent = `${done}/${total}`;
+
+      if (done === total) {
+        if (justCompleted) {
+          completionVanished = false;
+          completionWrap.classList.remove('vanished');
+          completionPill.classList.add('all-clear');
+          document.getElementById('completionLabel').textContent = '✓ 今日已清空';
+          SoundFX.fanfare();
+          spawnConfetti(completionPill, 20);
+          triggerOrbReaction('happy');
+          setTimeout(() => {
+            completionVanished = true;
+            completionWrap.classList.add('vanished');
+            updateUndoButton(false);
+            setTimeout(() => {
+              completionPill.classList.remove('all-clear');
+              document.getElementById('completionLabel').textContent = '今日完成度';
+            }, 420);
+          }, 1350);
+        } else if (completionVanished) {
+          completionWrap.classList.add('vanished');
+        }
+      } else {
+        completionVanished = false;
+        completionPill.classList.remove('all-clear');
+        document.getElementById('completionLabel').textContent = '今日完成度';
+        completionWrap.classList.remove('vanished');
+      }
+      updateUndoButton(false);
+    }
+
+    // 1-Second Global Timer & Alarm Loop
+    function triggerAlarmRing(t) {
+      ringingTimerId = t.id;
+      SoundFX.alarm();
+      if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
+      showBanner(
+        t.kind === 'timer' ? `计时结束：${t.title}` : `闹钟响铃：${t.title}`,
+        fmtTime(t.time),
+        t.kind === 'timer' ? 'hourglass' : 'alarmBell',
+        true,
+        `<button onclick="snoozeAlarm()" class="px-2.5 py-1 text-[11px] font-bold" style="background:var(--surface-alt); border-radius:var(--radius-pill)">+5分</button>
+         <button onclick="dismissAlarm()" class="px-2.5 py-1 text-[11px] font-bold" style="background:var(--accent); color:var(--accent-ink); border-radius:var(--radius-pill)">知道了</button>`
+      );
+    }
+    window.dismissAlarm = () => {
+      const t = state.tasks.find(x => x.id === ringingTimerId);
+      if (t) { t.ringing = false; saveState(); renderAll(); }
+      topBanner.classList.remove('show');
+    };
+    window.snoozeAlarm = () => {
+      const t = state.tasks.find(x => x.id === ringingTimerId);
+      if (t) {
+        t.ringing = false;
+        if (t.kind === 'timer') { t.remainSec = 300; t.totalSec = 300; t.running = true; }
+        else { t.time = (t.time + 5) % 1440; t.lastTriggeredDay = ''; }
+        saveState(); renderAll();
+      }
+      topBanner.classList.remove('show');
+    };
+
+    setInterval(() => {
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const todayNowKey = getDateKeyOffset(0);
+      document.getElementById('statusClock').textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      let needRender = false;
+      state.tasks.forEach(t => {
+        if (t.done) return;
+        if (t.kind === 'timer' && t.running && !t.ringing) {
+          t.remainSec = Math.max(0, t.remainSec - 1);
+          const clockEl = document.getElementById(`tm_clock_${t.id}`);
+          const barEl = document.getElementById(`tm_bar_${t.id}`);
+          if (clockEl) clockEl.textContent = fmtCountdown(t.remainSec);
+          if (barEl && t.totalSec > 0) barEl.style.width = `${Math.round(((t.totalSec - t.remainSec) / t.totalSec) * 100)}%`;
+          if (t.remainSec === 0) { t.running = false; t.ringing = true; triggerAlarmRing(t); needRender = true; }
+        } else if (t.kind === 'alarm' && t.date === todayNowKey && !t.ringing && t.lastTriggeredDay !== todayNowKey) {
+          if (nowMins === t.time && now.getSeconds() < 5) {
+            t.ringing = true; t.lastTriggeredDay = todayNowKey; triggerAlarmRing(t); needRender = true;
+          }
+        }
+      });
+      if (needRender) { saveState(); renderAll(); }
+    }, 1000);
+
+    /* =========================================================
+       9. CALENDAR VIEW (REAL DYNAMIC MONTH/YEAR)
+       ========================================================= */
+    function renderCalendarView() {
+      const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const ymStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+
+      let cells = `<div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold mb-1.5" style="color:var(--muted)">` +
+        weekdays.map(w => `<div>${w}</div>`).join('') + `</div><div class="grid grid-cols-7 gap-1">`;
+      for (let i = 0; i < firstDay; i++) cells += `<div></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = `${ymStr}-${String(d).padStart(2, '0')}`;
+        const hasTasks = state.tasks.some(t => t.date === key && !t.done);
+        cells += `
+          <button onclick="selectCalDate('${key}')" class="cal-day-cell pop-el ${selectedDate === key ? 'selected' : ''} ${key === TODAY_KEY ? 'is-today' : ''}">
+            <span style="font-family:var(--font-num)">${d}</span>
+            ${hasTasks ? '<span class="cal-dot"></span>' : ''}
+          </button>`;
+      }
+      cells += `</div>`;
+
+      mainViewport.innerHTML = `
+        <div class="cal-card mb-3.5">
+          <div class="flex items-center justify-between mb-2.5 px-1">
+            <div class="flex items-center gap-1.5">
+              <button onclick="shiftCalMonth(-1)" class="row-nav-btn">‹</button>
+              <span class="text-[13.5px] font-bold">${calYear}年 ${calMonth + 1}月</span>
+              <button onclick="shiftCalMonth(1)" class="row-nav-btn">›</button>
+            </div>
+            <button onclick="jumpCalToday()" class="text-[11px] font-bold px-2.5 py-1 pop-el" style="background:var(--accent-soft); color:var(--accent); border-radius:var(--radius-pill)">回今天</button>
+          </div>
+          ${cells}
+        </div>
+        <div id="calDayList"></div>
+      `;
+      renderTaskList(selectedDate, document.getElementById('calDayList'));
+    }
+
+    window.shiftCalMonth = (delta) => {
+      const dt = new Date(calYear, calMonth + delta, 1);
+      calYear = dt.getFullYear(); calMonth = dt.getMonth(); SoundFX.tap(); renderCalendarView();
+    };
+    window.jumpCalToday = () => {
+      const now = new Date();
+      calYear = now.getFullYear(); calMonth = now.getMonth(); selectedDate = TODAY_KEY; SoundFX.tap(); renderAll();
+    };
+    window.selectCalDate = (key) => { selectedDate = key; SoundFX.tap(); renderAll(); };
+
+    document.getElementById('btnTabToday').addEventListener('click', () => { activeView = 'today'; SoundFX.tap(); renderAll(); });
+    document.getElementById('btnTabCal').addEventListener('click', () => { activeView = 'calendar'; SoundFX.tap(); renderAll(); });
+
+    /* =========================================================
+       10. AI SCHEDULER (GOOGLE GEMINI FREE API + LOCAL ENGINE)
+       ========================================================= */
+    const floatingBubble = document.getElementById('floatingBubble');
+    const inputCapsuleWrap = document.getElementById('inputCapsuleWrap');
+    const aiInput = document.getElementById('aiInput');
+    const aiOrb = document.getElementById('aiOrb');
+    const orbFace = document.getElementById('orbFace');
+    function showBubble(html, autoMs = 3600, spokenText = '') {
+      floatingBubble.innerHTML = html;
+      floatingBubble.classList.add('visible');
+      clearTimeout(bubbleTimer);
+      if (autoMs > 0) bubbleTimer = setTimeout(() => floatingBubble.classList.remove('visible'), autoMs);
+      if (spokenText && lastInputMode === 'voice') speakReply(spokenText);
+    }
+
+    function triggerOrbReaction(cls) {
+      aiOrb.classList.remove('happy', 'shake');
+      void aiOrb.offsetWidth;
+      aiOrb.classList.add(cls);
+      setTimeout(() => aiOrb.classList.remove(cls), 950);
+    }
+
+    function openInputCapsule() {
+      floatingBubble.classList.remove('visible');
+      inputCapsuleWrap.classList.add('open');
+      setTimeout(() => aiInput.focus(), 120);
+    }
+    function closeInputCapsule() {
+      inputCapsuleWrap.classList.remove('open');
+      aiInput.blur();
+    }
+
+    function ruleHitsTime(rule, mins) {
+      if (!rule.active) return false;
+      if (rule.start <= rule.end) return mins >= rule.start && mins < rule.end;
+      return mins >= rule.start || mins < rule.end;
+    }
+
+    function findFreeSlots(dateKey) {
+      const busy = getDayItems(dateKey).filter(t => t.kind === 'task' && !t.done).map(t => t.time);
+      const now = new Date();
+      const startHour = dateKey === TODAY_KEY ? Math.max(9, now.getHours() + 1) : 9;
+      const slots = [];
+      for (let m = startHour * 60; m <= 21 * 60; m += 60) {
+        const blockedByRule = state.rules.some(r => r.level === 'hard' && ruleHitsTime(r, m));
+        const blockedByTask = busy.some(b => Math.abs(b - m) < 55);
+        if (!blockedByRule && !blockedByTask) slots.push(m);
+      }
+      return slots;
+    }
+
+    function formatFriendlyDate(dateKey) {
+      if (dateKey === TODAY_KEY) return '今天';
+      if (dateKey === getDateKeyOffset(1)) return '明天';
+      if (dateKey === getDateKeyOffset(2)) return '后天';
+      const [, m, d] = dateKey.split('-').map(Number);
+      return `${m}月${d}日`;
+    }
+
+    function parseDateFromText(text, fallbackDate) {
+      let dateKey = fallbackDate;
+      let cleaned = text;
+      const now = new Date();
+
+      if (/大后天/.test(cleaned)) {
+        dateKey = getDateKeyOffset(3);
+        cleaned = cleaned.replace(/大后天/g, '');
+      } else if (/后天|后日/.test(cleaned)) {
+        dateKey = getDateKeyOffset(2);
+        cleaned = cleaned.replace(/后天|后日/g, '');
+      } else if (/明天|明日|明早|明晚/.test(cleaned)) {
+        dateKey = getDateKeyOffset(1);
+        cleaned = cleaned.replace(/明天|明日|明早|明晚/g, '');
+      } else if (/今天|今日|今晚|今早/.test(cleaned)) {
+        dateKey = TODAY_KEY;
+        cleaned = cleaned.replace(/今天|今日|今晚|今早/g, '');
+      } else {
+        const mdMatch = cleaned.match(/(\d{1,2})月(\d{1,2})[日号]?/);
+        if (mdMatch) {
+          const m = parseInt(mdMatch[1], 10);
+          const d = parseInt(mdMatch[2], 10);
+          let y = now.getFullYear();
+          if (m < now.getMonth() + 1 && (now.getMonth() + 1 - m) > 6) y += 1;
+          dateKey = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          cleaned = cleaned.replace(mdMatch[0], '');
+        } else {
+          const wdMatch = cleaned.match(/(下周|下星期|下礼拜|本周|这周|这星期|周|星期|礼拜)([一二三四五六日天])/);
+          if (wdMatch) {
+            const wdMap = { '日': 0, '天': 0, '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6 };
+            const targetWd = wdMap[wdMatch[2]];
+            const curWd = now.getDay();
+            let diff = targetWd - curWd;
+            if (/^下/.test(wdMatch[1])) {
+              diff += 7;
+            } else if (diff <= 0) {
+              diff += 7;
+            }
+            dateKey = getDateKeyOffset(diff);
+            cleaned = cleaned.replace(wdMatch[0], '');
+          }
+        }
+      }
+      return { dateKey, cleaned };
+    }
+
+    window.jumpToDate = (dateKey) => {
+      const [y, m] = dateKey.split('-').map(Number);
+      calYear = y;
+      calMonth = m - 1;
+      selectedDate = dateKey;
+      activeView = 'calendar';
+      floatingBubble.classList.remove('visible');
+      SoundFX.tap();
+      renderAll();
+    };
+
+    window.confirmCustomBubbleTime = (title, dateKey, force = false) => {
+      const inp = document.getElementById('bubbleCustomTime');
+      if (!inp || !inp.value) return;
+      const [h, m] = inp.value.split(':').map(Number);
+      if (Number.isNaN(h)) return;
+      confirmSchedule(title, h * 60 + (m || 0), dateKey, force);
+    };
+
+    window.confirmSchedule = (title, mins, dateKey, force = false) => {
+      if (!force) {
+        const hit = state.rules.find(r => ruleHitsTime(r, mins));
+        if (hit) {
+          triggerOrbReaction('shake');
+          SoundFX.delete();
+          const alts = findFreeSlots(dateKey);
+          const safeTitle = title.replace(/'/g, '');
+          const defaultPick = alts.length ? fmtTime(alts[0]) : '14:00';
+          const warnMsg = `和${hit.title}冲突，改几点？`;
+          showBubble(`
+            <div class="font-bold mb-1" style="color:${hit.level === 'hard' ? 'var(--danger)' : 'var(--warn)'}">
+              ${hit.level === 'hard' ? '🚫 触发红线' : '⚠️ 提醒'}：${hit.title}
+            </div>
+            <div class="h-scroll-row mb-2">
+              ${alts.map(m => `<button onclick="confirmSchedule('${safeTitle}', ${m}, '${dateKey}', true)" class="skin-chip" style="background:var(--accent); color:var(--accent-ink); border-color:var(--accent)">${fmtTime(m)}</button>`).join('')}
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input id="bubbleCustomTime" type="time" value="${defaultPick}" class="flex-1 px-2.5 py-1 text-[12px] font-bold outline-none" style="background:var(--surface-alt); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius-pill); font-family:var(--font-num)" />
+              <button onclick="confirmCustomBubbleTime('${safeTitle}', '${dateKey}', true)" class="px-3 py-1 text-[11.5px] font-bold pop-el shrink-0" style="background:var(--ink); color:var(--bg); border-radius:var(--radius-pill)">确定</button>
+              ${hit.level === 'soft' ? `<button onclick="confirmSchedule('${safeTitle}', ${mins}, '${dateKey}', true)" class="px-2.5 py-1 text-[11px] font-bold pop-el shrink-0" style="background:var(--surface-alt); border:1px solid var(--border); border-radius:var(--radius-pill)">仍原时间</button>` : ''}
+            </div>
+          `, 0, warnMsg);
+          return;
+        }
+      }
+      pendingDraft = null;
+      pushUndoSnapshot();
+      state.tasks.push({
+        id: 't_' + Date.now(), kind: 'task', title, time: mins, date: dateKey, done: false, note: ''
+      });
+      saveState(); SoundFX.check(); triggerOrbReaction('happy'); renderAll();
+
+      const dateLabel = formatFriendlyDate(dateKey);
+      const replyPlain = `好的，${dateLabel}${fmtTime(mins)}${title}`;
+      if (dateKey !== TODAY_KEY && activeView === 'today') {
+        showBubble(`
+          <div class="flex items-center justify-between gap-2">
+            <span>已安排 <strong>${dateLabel} ${fmtTime(mins)}</strong> · ${title}</span>
+            <button onclick="jumpToDate('${dateKey}')" class="px-2.5 py-1 text-[11px] font-bold shrink-0 pop-el" style="background:var(--accent); color:var(--accent-ink); border-radius:var(--radius-pill)">查看当日 →</button>
+          </div>
+        `, 4200, replyPlain);
+      } else {
+        showBubble(`已安排 <strong>${title}</strong> · ${dateLabel} ${fmtTime(mins)}`, 2800, replyPlain);
+      }
+    };
+
+    window.cancelPendingDraft = () => {
+      pendingDraft = null;
+      floatingBubble.classList.remove('visible');
+      SoundFX.tap();
+    };
+
+    function askForMissingTime(title, dateKey, customQuestion = '') {
+      pendingDraft = { title, date: dateKey };
+      const dateLabel = formatFriendlyDate(dateKey);
+      const alts = findFreeSlots(dateKey);
+      const safeTitle = title.replace(/'/g, '');
+      const defaultPick = alts.length ? fmtTime(alts[0]) : '14:00';
+      const q = customQuestion || `${dateLabel}几点${title}？`;
+      const hint = lastInputMode === 'voice' ? '长按说出时间，或滑选 / 自选任意时间：' : '回复时间，或滑选 / 自选任意时间：';
+      showBubble(`
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="font-bold">${q}</span>
+          <button onclick="cancelPendingDraft()" class="text-[11px] font-bold px-2 py-0.5 shrink-0" style="color:var(--muted)">取消</button>
+        </div>
+        <div class="text-[10.5px] mb-2" style="color:var(--muted)">${hint}</div>
+        ${alts.length ? `<div class="h-scroll-row mb-2">${alts.map(m => `<button onclick="confirmSchedule('${safeTitle}', ${m}, '${dateKey}')" class="skin-chip" style="background:var(--accent-soft); color:var(--accent); border-color:transparent">${fmtTime(m)}</button>`).join('')}</div>` : ''}
+        <div class="flex items-center gap-1.5">
+          <input id="bubbleCustomTime" type="time" value="${defaultPick}" class="flex-1 px-3 py-1.5 text-[12.5px] font-bold outline-none" style="background:var(--surface-alt); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius-pill); font-family:var(--font-num)" />
+          <button onclick="confirmCustomBubbleTime('${safeTitle}', '${dateKey}')" class="px-3.5 py-1.5 text-[12px] font-bold pop-el shrink-0" style="background:var(--accent); color:var(--accent-ink); border-radius:var(--radius-pill)">确定</button>
+        </div>
+      `, 0, q);
+      if (lastInputMode === 'text') {
+        openInputCapsule();
+        aiInput.placeholder = `回复${dateLabel}几点${title}...`;
+      }
+    }
+
+    function extractTimeFromText(text) {
+      const tm = text.match(/(凌晨|早上|早晨|上午|中午|下午|傍晚|晚上|今晚|明早|明晚)?\s*(\d{1,2}|[零一二两三四五六七八九十]{1,3})\s*[:：点时]\s*(\d{1,2}|半|刻)?/);
+      if (!tm) return null;
+      const cnToNum = (s) => {
+        if (/^\d+$/.test(s)) return parseInt(s, 10);
+        const map = { '零': 0, '一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9 };
+        if (s === '十') return 10;
+        if (s.startsWith('十')) return 10 + (map[s[1]] || 0);
+        if (s.endsWith('十')) return (map[s[0]] || 1) * 10;
+        if (s.includes('十')) { const [a, b] = s.split('十'); return (map[a] || 1) * 10 + (map[b] || 0); }
+        return map[s] ?? NaN;
+      };
+      let h = cnToNum(tm[2]);
+      if (Number.isNaN(h)) return null;
+      let m = 0;
+      if (tm[3] === '半') m = 30;
+      else if (tm[3] === '刻') m = 15;
+      else if (tm[3]) m = parseInt(tm[3], 10) || 0;
+      const period = tm[1] || '';
+      if (/(下午|傍晚|晚上|今晚|明晚)/.test(period) && h < 12) h += 12;
+      if (/中午/.test(period) && h < 11) h += 12;
+      return (h % 24) * 60 + (m % 60);
+    }
+
+    function parseLocalCommand(raw) {
+      const text = raw.trim();
+      const defaultDate = activeView === 'calendar' ? selectedDate : TODAY_KEY;
+
+      // 0. If waiting for user clarification on a pending draft
+      if (pendingDraft) {
+        if (/^(取消|算了|不要|不用了|撤销)/.test(text)) {
+          pendingDraft = null;
+          aiInput.placeholder = '告诉小生物你想安排什么...';
+          showBubble('已取消这次安排', 2200, '已取消这次安排');
+          return;
+        }
+        const { dateKey: maybeDate, cleaned } = parseDateFromText(text, pendingDraft.date);
+        const maybeTime = extractTimeFromText(cleaned);
+        if (maybeTime !== null) {
+          aiInput.placeholder = '告诉小生物你想安排什么...';
+          confirmSchedule(pendingDraft.title, maybeTime, maybeDate);
+          return;
+        }
+      }
+
+      // 1. Countdown timer
+      const timerMatch = text.match(/(\d+)\s*(秒|分钟|分|小时)/);
+      if (timerMatch && /倒计时|计时|后提醒|后叫我|番茄/.test(text)) {
+        const val = parseInt(timerMatch[1], 10);
+        const unit = timerMatch[2];
+        const sec = unit === '秒' ? val : (unit === '小时' ? val * 3600 : val * 60);
+        let title = text.replace(/(\d+)\s*(秒|分钟|分|小时)(后)?/g, '').replace(/(帮我|请|设一个|设|开一个|开启|倒计时|计时|提醒我|叫我|闹钟)/g, '').trim() || '倒计时';
+        addTimerItem(title, sec);
+        return;
+      }
+
+      // 2. Date extraction
+      const { dateKey: targetDate, cleaned: textWithoutDate } = parseDateFromText(text, defaultDate);
+
+      // 3. Time extraction
+      const mins = extractTimeFromText(textWithoutDate);
+
+      // 4. Alarm
+      if (/闹钟/.test(textWithoutDate)) {
+        if (mins !== null) {
+          let title = textWithoutDate.replace(/(帮我|请|设一个|设|定一个|定|闹钟|叫我|提醒我|凌晨|早上|上午|中午|下午|晚上)/g, '').replace(/(\d{1,2}|[零一二两三四五六七八九十]{1,3})\s*[:：点时]\s*(\d{1,2}|半|刻)?/g, '').trim() || '定时闹钟';
+          addAlarmItem(title, mins);
+        } else {
+          showBubble('闹钟设几点？', 3000, '闹钟设几点？');
+        }
+        return;
+      }
+
+      // 5. Free time query
+      if (/空闲|空档|有空/.test(textWithoutDate) && !/安排|排|加|约/.test(textWithoutDate)) {
+        const slots = findFreeSlots(targetDate).slice(0, 4);
+        const dl = formatFriendlyDate(targetDate);
+        const msg = slots.length ? `${dl}${slots.map(fmtTime).join('、')}有空` : `${dl}排满啦`;
+        showBubble(slots.length ? `${dl}空闲时段：<strong>${slots.map(fmtTime).join(' · ')}</strong>` : `${dl}基本排满啦`, 3600, msg);
+        return;
+      }
+
+      // 6. Clean task title (no date/time/filler words)
+      let title = textWithoutDate
+        .replace(/(我要|我想|打算|准备|帮我|请|给我|安排|排一个|排|提醒我|凌晨|早上|早晨|上午|中午|下午|傍晚|晚上|去)/g, '')
+        .replace(/(\d{1,2}|[零一二两三四五六七八九十]{1,3})\s*[:：点时]\s*(\d{1,2}|半|刻)?/g, '')
+        .replace(/[，。,.！!？?]/g, '').trim();
+
+      if (!title) {
+        showBubble('想安排什么事和几点？', 3000, '想安排什么事和几点？');
+        return;
+      }
+
+      // 7. STRICT: Do NOT guess time if user didn't specify one — ask first!
+      if (mins === null) {
+        askForMissingTime(title, targetDate);
+        return;
+      }
+      confirmSchedule(title, mins, targetDate);
+    }
+
+    async function callGeminiAPI(promptText, audioPayload = null) {
+      const key = (state.api?.apiKey || '').trim();
+      const defaultDate = activeView === 'calendar' ? selectedDate : TODAY_KEY;
+      const now = new Date();
+      const wds = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      const existing = getDayItems(defaultDate).map(t => `${fmtTime(t.time)} ${t.title}`).join('; ') || '无';
+      const rulesStr = state.rules.filter(r => r.active).map(r => `${fmtTime(r.start)}-${fmtTime(r.end)} ${r.title}(${r.level})`).join('; ');
+      const draftStr = pendingDraft ? `当前正在等待用户补充时间的待确认日程：标题="${pendingDraft.title}"，日期="${pendingDraft.date}"。如果用户刚刚回复了时间（如"晚上8点"），请直接输出 add_task 完成安排；如果用户说取消，请输出 cancel_draft。` : '无待确认日程。';
+
+      const sysPrompt = `你是极简AI日程管家。
+当前时间：${TODAY_KEY} (${wds[now.getDay()]}) ${now.toTimeString().slice(0,5)}。
+明天日期：${getDateKeyOffset(1)}；后天日期：${getDateKeyOffset(2)}；大后天日期：${getDateKeyOffset(3)}。
+当前视图默认日期：${defaultDate}。已有日程：${existing}。固定条约：${rulesStr}。
+${draftStr}
+严格规则（必须遵守）：
+1. 精准识别相对/绝对日期（明天、后天、下周五、X月X日），换算成准确 YYYY-MM-DD 填进 "date"。
+2. "title" 必须是干干净净的事件名称，绝对不能包含日期或时间词！（例如用户说"明天出门徒步"，title 必须是 "出门徒步"）。
+3. **绝对禁止擅自编造时间！**如果用户没有明确说明几点开始（例如只说"今天打游戏"、"明天出门徒步"），绝对不能返回 add_task，必须返回 ask_clarify 询问用户具体几点！
+4. **回复极简口语化**：question 和 text 必须简短自然（不超过8个字，如"明天几点跑步？"、"几点打游戏？"），不要说"请问"或多余客套话。
+只返回合法 JSON：
+1) 信息完整，确认安排日程: {"action":"add_task","title":"纯净标题","time":"HH:MM","date":"YYYY-MM-DD"}
+2) 缺少时间等关键信息，需要反问用户: {"action":"ask_clarify","title":"纯净标题","date":"YYYY-MM-DD","question":"简短自然的中文反问句"}
+3) 取消待确认草稿: {"action":"cancel_draft","text":"已取消"}
+4) 设倒计时: {"action":"add_timer","title":"纯净标题","seconds":600}
+5) 设闹钟: {"action":"add_alarm","title":"纯净标题","time":"HH:MM"}
+6) 查空闲或普通对话: {"action":"reply","text":"简短中文回复"}`;
+
+      const models = ['gemini-2.5-flash', 'gemini-3-flash-preview'];
+      const parts = [{ text: sysPrompt + (promptText ? '\n用户输入：' + promptText : '\n请听取以下用户语音指令并按上述 JSON 格式返回：') }];
+      if (audioPayload) {
+        parts.push({ inlineData: { mimeType: audioPayload.mimeType, data: audioPayload.base64 } });
+      }
+      const payload = {
+        contents: [{ role: 'user', parts }],
+        generationConfig: { responseMimeType: 'application/json', temperature: 0.1 }
+      };
+
+      let lastErr = null;
+      for (const model of models) {
+        try {
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+          return JSON.parse(rawText);
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr;
+    }
+
+    function handleAiResponse(res, fallbackText = '') {
+      if (res.action === 'ask_clarify') {
+        const dateKey = /^\d{4}-\d{2}-\d{2}$/.test(res.date || '') ? res.date : (pendingDraft?.date || TODAY_KEY);
+        askForMissingTime(res.title || pendingDraft?.title || '新日程', dateKey, res.question || '');
+      } else if (res.action === 'cancel_draft') {
+        pendingDraft = null;
+        aiInput.placeholder = '告诉小生物你想安排什么...';
+        showBubble(res.text || '已取消这次安排', 2200, res.text || '已取消这次安排');
+      } else if (res.action === 'add_timer' && res.seconds) {
+        addTimerItem(res.title || '倒计时', Number(res.seconds));
+      } else if (res.action === 'add_alarm' && res.time) {
+        const [h, m] = res.time.split(':').map(Number);
+        addAlarmItem(res.title || '闹钟', h * 60 + (m || 0));
+      } else if (res.action === 'add_task' && res.time) {
+        aiInput.placeholder = '告诉小生物你想安排什么...';
+        const [h, m] = res.time.split(':').map(Number);
+        const dateKey = /^\d{4}-\d{2}-\d{2}$/.test(res.date || '') ? res.date : TODAY_KEY;
+        confirmSchedule(res.title || '新日程', h * 60 + (m || 0), dateKey);
+      } else if (res.text) {
+        showBubble(res.text, 3400, res.text);
+      } else if (fallbackText) {
+        parseLocalCommand(fallbackText);
+      }
+    }
+
+    async function processCommand(text, inputMode = 'text') {
+      const cleaned = text.trim();
+      if (!cleaned) return;
+      lastInputMode = inputMode;
+      closeInputCapsule();
+
+      showBubble(`<span style="color:var(--muted)">小生物正在思考...</span>`, 0);
+      try {
+        const res = await callGeminiAPI(cleaned);
+        handleAiResponse(res, cleaned);
+      } catch (err) {
+        parseLocalCommand(cleaned);
+      }
+    }
+
+    function addTimerItem(title, seconds) {
+      const sec = Math.max(1, Math.round(seconds));
+      pushUndoSnapshot();
+      state.tasks.push({
+        id: 'tm_' + Date.now(),
+        kind: 'timer',
+        title,
+        time: new Date().getHours() * 60 + new Date().getMinutes(),
+        date: TODAY_KEY,
+        totalSec: sec,
+        remainSec: sec,
+        running: true,
+        ringing: false,
+        done: false
+      });
+      saveState(); SoundFX.check(); triggerOrbReaction('happy'); renderAll();
+      const msg = `好的，${title}倒计时开始`;
+      showBubble(`已开启倒计时 <strong>${title}</strong> · ${fmtCountdown(sec)}`, 2600, msg);
+    }
+
+    function addAlarmItem(title, mins) {
+      pushUndoSnapshot();
+      state.tasks.push({
+        id: 'al_' + Date.now(),
+        kind: 'alarm',
+        title,
+        time: ((mins % 1440) + 1440) % 1440,
+        date: TODAY_KEY,
+        ringing: false,
+        lastTriggeredDay: '',
+        done: false
+      });
+      saveState(); SoundFX.check(); triggerOrbReaction('happy'); renderAll();
+      const msg = `好的，${fmtTime(mins)}${title}闹钟`;
+      showBubble(`已设好闹钟 <strong>${title}</strong> · ${fmtTime(mins)}`, 2600, msg);
+    }
+
+    // Input Capsule Send & Dismiss
+    document.getElementById('btnSend').addEventListener('click', () => {
+      const val = aiInput.value.trim();
+      if (!val) return;
+      aiInput.value = '';
+      processCommand(val, 'text');
+    });
+    aiInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const val = aiInput.value.trim();
+        if (!val) return;
+        aiInput.value = '';
+        processCommand(val, 'text');
+      } else if (e.key === 'Escape') {
+        closeInputCapsule();
+      }
+    });
+
+    // Living AI Orb: Short-Press Input / Long-Press Voice (Dual Engine: SpeechRecognition + MediaRecorder->Gemini Fallback)
+    let orbHoldTimer = null;
+    let orbIsListening = false;
+    let speechRec = null;
+    let speechFinal = '';
+    let speechInterim = '';
+    let speechHandled = false;
+    let speechStopFallback = null;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let audioStream = null;
+
+    async function startMediaRecorderFallback() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showBubble(`<span style="color:var(--danger)">当前浏览器不支持麦克风录音，请使用 Safari (HTTPS) 或短按打字</span>`, 3500);
+        return false;
+      }
+      try {
+        audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
+        mediaRecorder = mimeType ? new MediaRecorder(audioStream, { mimeType }) : new MediaRecorder(audioStream);
+        mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = async () => {
+          if (audioStream) { audioStream.getTracks().forEach(t => t.stop()); audioStream = null; }
+          if (!audioChunks.length) {
+            showBubble(`<span style="color:var(--muted)">录音时间太短，请按住说话后再松开</span>`, 2400);
+            return;
+          }
+          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+          const reader = new FileReader();
+          reader.onloadend = async () => {
+            const base64 = (reader.result || '').toString().split(',')[1];
+            if (!base64) return;
+            lastInputMode = 'voice';
+            showBubble(`<span style="color:var(--muted)">正在识别你的语音...</span>`, 0);
+            try {
+              const res = await callGeminiAPI('', { mimeType: blob.type || 'audio/webm', base64 });
+              handleAiResponse(res);
+            } catch (err) {
+              showBubble(`<span style="color:var(--danger)">语音识别需要接入 Gemini API 或允许浏览器语音服务</span>`, 3600);
+            }
+          };
+          reader.readAsDataURL(blob);
+        };
+        mediaRecorder.start();
+        showBubble(`<span class="font-bold" style="color:var(--accent)">正在录音...</span> <span style="color:var(--muted)">松开结束并识别</span>`, 0);
+        return true;
+      } catch (err) {
+        const msg = err.name === 'NotAllowedError'
+          ? '麦克风权限被拒绝，请在浏览器地址栏/系统设置中允许麦克风'
+          : '当前环境无法访问麦克风，建议部署到 HTTPS 后在 iPhone Safari 使用';
+        showBubble(`<span style="color:var(--danger)">${msg}</span>`, 3800);
+        return false;
+      }
+    }
+
+    function startOrbVoice() {
+      orbIsListening = true;
+      speechFinal = '';
+      speechInterim = '';
+      speechHandled = false;
+      clearTimeout(speechStopFallback);
+      closeInputCapsule();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      aiOrb.classList.add('listening');
+      if (navigator.vibrate) navigator.vibrate([18, 30, 18]);
+      SoundFX.tap();
+      showBubble(`<span class="font-bold" style="color:var(--accent)">正在聆听...</span> <span style="color:var(--muted)">说完松开即可</span>`, 0);
+
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR) {
+        try {
+          speechRec = new SR();
+          speechRec.lang = 'zh-CN';
+          speechRec.interimResults = true;
+          speechRec.continuous = true;
+          speechRec.onresult = (e) => {
+            let fin = '', inter = '';
+            for (let i = 0; i < e.results.length; i++) {
+              if (e.results[i].isFinal) fin += e.results[i][0].transcript;
+              else inter += e.results[i][0].transcript;
+            }
+            speechFinal = fin;
+            speechInterim = inter;
+            const live = (speechFinal + speechInterim).trim();
+            if (live) showBubble(`<span style="color:var(--accent)">“${live}”</span>`, 0);
+          };
+          speechRec.onerror = (e) => {
+            if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+              speechHandled = true;
+              speechRec = null;
+              startMediaRecorderFallback();
+            } else if (e.error === 'network') {
+              speechHandled = true;
+              speechRec = null;
+              startMediaRecorderFallback();
+            }
+          };
+          speechRec.onend = () => {
+            clearTimeout(speechStopFallback);
+            if (speechHandled) return;
+            speechHandled = true;
+            const spoken = (speechFinal + speechInterim).trim();
+            speechRec = null;
+            if (spoken) {
+              processCommand(spoken, 'voice');
+            } else if (!orbIsListening) {
+              showBubble(`<span style="color:var(--muted)">没有听到声音，请按住多说一会再松开</span>`, 2600);
+            }
+          };
+          speechRec.start();
+          return;
+        } catch {
+          speechRec = null;
+        }
+      }
+      startMediaRecorderFallback();
+    }
+
+    function stopOrbVoice() {
+      aiOrb.classList.remove('listening');
+      orbIsListening = false;
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        try { mediaRecorder.stop(); } catch {}
+        return;
+      }
+      if (speechRec) {
+        try { speechRec.stop(); } catch {}
+        speechStopFallback = setTimeout(() => {
+          if (speechHandled) return;
+          speechHandled = true;
+          const spoken = (speechFinal + speechInterim).trim();
+          speechRec = null;
+          if (spoken) processCommand(spoken, 'voice');
+          else showBubble(`<span style="color:var(--muted)">未识别到语音，可短按打字输入</span>`, 2600);
+        }, 1200);
+      }
+    }
+
+    aiOrb.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      aiOrb.setPointerCapture(e.pointerId);
+      orbIsListening = false;
+      clearTimeout(orbHoldTimer);
+      orbHoldTimer = setTimeout(() => {
+        startOrbVoice();
+      }, 280);
+    });
+
+    const releaseOrb = (e) => {
+      clearTimeout(orbHoldTimer);
+      if (aiOrb.hasPointerCapture(e.pointerId)) aiOrb.releasePointerCapture(e.pointerId);
+      if (orbIsListening) {
+        stopOrbVoice();
+      } else {
+        SoundFX.tap();
+        if (inputCapsuleWrap.classList.contains('open')) closeInputCapsule();
+        else openInputCapsule();
+      }
+    };
+    aiOrb.addEventListener('pointerup', releaseOrb);
+    aiOrb.addEventListener('pointercancel', () => {
+      clearTimeout(orbHoldTimer);
+      if (orbIsListening) stopOrbVoice();
+    });
+
+    // Subtle Creature Eye Tracking
+    appRoot.addEventListener('pointermove', (e) => {
+      if (state.reducedMotion) return;
+      const r = aiOrb.getBoundingClientRect();
+      const dx = Math.max(-5, Math.min(5, (e.clientX - (r.left + r.width / 2)) / 36));
+      const dy = Math.max(-4, Math.min(4, (e.clientY - (r.top + r.height / 2)) / 42));
+      orbFace.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    });
+
+    /* =========================================================
+       11. BOTTOM SHEETS (NOTES, TIMER EDIT, SETTINGS)
+       ========================================================= */
+    const sheetBackdrop = document.getElementById('sheetBackdrop');
+    const notesSheet = document.getElementById('notesSheet');
+    const timerEditSheet = document.getElementById('timerEditSheet');
+    const settingsSheet = document.getElementById('settingsSheet');
+
+    function closeAllSheets() {
+      sheetBackdrop.classList.remove('open');
+      [notesSheet, timerEditSheet, settingsSheet].forEach(s => {
+        s.classList.remove('open');
+        s.style.transform = '';
+      });
+    }
+
+    function openNotesSheet(id) {
+      const t = state.tasks.find(x => x.id === id); if (!t) return;
+      editingNoteId = id;
+      document.getElementById('notesTitle').textContent = '编辑日程';
+      document.getElementById('notesMeta').textContent = `${formatFriendlyDate(t.date)} · ${fmtTime(t.time)}`;
+      document.getElementById('editTaskTitle').value = t.title || '';
+      document.getElementById('editTaskDate').value = t.date || TODAY_KEY;
+      document.getElementById('editTaskTime').value = fmtTime(t.time);
+      document.getElementById('notesTextarea').value = t.note || '';
+      sheetBackdrop.classList.add('open'); notesSheet.classList.add('open');
+    }
+    document.getElementById('btnSaveNote').addEventListener('click', () => {
+      const t = state.tasks.find(x => x.id === editingNoteId);
+      if (t) {
+        const newTitle = document.getElementById('editTaskTitle').value.trim();
+        const newDate = document.getElementById('editTaskDate').value;
+        const newTimeStr = document.getElementById('editTaskTime').value;
+        if (newTitle) t.title = newTitle;
+        if (newDate) t.date = newDate;
+        if (newTimeStr) {
+          const [h, m] = newTimeStr.split(':').map(Number);
+          if (!Number.isNaN(h)) t.time = h * 60 + (m || 0);
+        }
+        t.note = document.getElementById('notesTextarea').value;
+        saveState(); renderAll(); SoundFX.check();
+      }
+      closeAllSheets();
+    });
+    document.getElementById('btnCloseNotes').addEventListener('click', closeAllSheets);
+
+    function openTimerEditSheet(id) {
+      const t = state.tasks.find(x => x.id === id); if (!t) return;
+      editingTimerId = id;
+      document.getElementById('tmEditTitle').value = t.title;
+      const isTimer = t.kind === 'timer';
+      document.getElementById('tmEditTimerRow').classList.toggle('hidden', !isTimer);
+      document.getElementById('tmEditAlarmRow').classList.toggle('hidden', isTimer);
+      if (isTimer) {
+        document.getElementById('tmEditMin').value = Math.floor(t.remainSec / 60);
+        document.getElementById('tmEditSec').value = t.remainSec % 60;
+      } else {
+        document.getElementById('tmEditTime').value = fmtTime(t.time);
+      }
+      sheetBackdrop.classList.add('open'); timerEditSheet.classList.add('open');
+    }
+    document.getElementById('btnSaveTimerEdit').addEventListener('click', () => {
+      const t = state.tasks.find(x => x.id === editingTimerId);
+      if (t) {
+        t.title = document.getElementById('tmEditTitle').value.trim() || t.title;
+        if (t.kind === 'timer') {
+          const sec = Math.max(1, (parseInt(document.getElementById('tmEditMin').value, 10) || 0) * 60 + (parseInt(document.getElementById('tmEditSec').value, 10) || 0));
+          t.totalSec = sec; t.remainSec = sec; t.ringing = false;
+        } else {
+          const [h, m] = (document.getElementById('tmEditTime').value || '08:00').split(':').map(Number);
+          t.time = h * 60 + (m || 0); t.ringing = false; t.lastTriggeredDay = '';
+        }
+        saveState(); renderAll(); SoundFX.check();
+      }
+      closeAllSheets();
+    });
+    document.getElementById('btnCloseTimerEdit').addEventListener('click', closeAllSheets);
+
+    // Settings & Rules Management
+    function renderRulesList() {
+      document.getElementById('rulesList').innerHTML = state.rules.map(r => `
+        <div class="px-3 py-2.5 flex items-center justify-between gap-2" style="background:var(--surface-alt); border-radius:var(--radius-card)">
+          <div class="min-w-0">
+            <div class="text-[12.5px] font-bold truncate ${!r.active ? 'opacity-40 line-through' : ''}">${r.title}</div>
+            <div class="text-[10.5px] mt-0.5 flex items-center gap-1.5" style="color:var(--muted)">
+              <span style="font-family:var(--font-num)">${fmtTime(r.start)}-${fmtTime(r.end)}</span>
+              <span style="color:${r.level === 'hard' ? 'var(--danger)' : 'var(--warn)'}">${r.level === 'hard' ? '红线' : '柔规'}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="startEditRule('${r.id}')" class="px-2 py-1 text-[10.5px] font-bold pop-el" style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-pill)">编辑</button>
+            <button onclick="deleteRule('${r.id}')" class="px-2 py-1 text-[10.5px] font-bold pop-el" style="color:var(--danger)">删</button>
+          </div>
+        </div>`).join('');
+    }
+    window.startEditRule = (id) => {
+      const r = state.rules.find(x => x.id === id); if (!r) return;
+      editingRuleId = id;
+      document.getElementById('ruleTitleInput').value = r.title;
+      document.getElementById('ruleStartInput').value = fmtTime(r.start);
+      document.getElementById('ruleEndInput').value = fmtTime(r.end);
+      document.getElementById('ruleLevelInput').value = r.level;
+      document.getElementById('btnSaveRule').textContent = '保存修改';
+      document.getElementById('btnCancelRuleEdit').classList.remove('hidden');
+    };
+    window.deleteRule = (id) => {
+      state.rules = state.rules.filter(x => x.id !== id);
+      saveState(); SoundFX.delete(); renderRulesList();
+    };
+    function resetRuleForm() {
+      editingRuleId = null;
+      document.getElementById('ruleTitleInput').value = '';
+      document.getElementById('btnSaveRule').textContent = '添加条约';
+      document.getElementById('btnCancelRuleEdit').classList.add('hidden');
+    }
+    document.getElementById('btnCancelRuleEdit').addEventListener('click', resetRuleForm);
+    document.getElementById('btnSaveRule').addEventListener('click', () => {
+      const title = document.getElementById('ruleTitleInput').value.trim();
+      if (!title) return;
+      const [sh, sm] = document.getElementById('ruleStartInput').value.split(':').map(Number);
+      const [eh, em] = document.getElementById('ruleEndInput').value.split(':').map(Number);
+      const level = document.getElementById('ruleLevelInput').value;
+      if (editingRuleId) {
+        const r = state.rules.find(x => x.id === editingRuleId);
+        if (r) { r.title = title; r.start = sh * 60 + sm; r.end = eh * 60 + em; r.level = level; }
+      } else {
+        state.rules.push({ id: 'r_' + Date.now(), title, start: sh * 60 + sm, end: eh * 60 + em, level, active: true });
+      }
+      saveState(); SoundFX.check(); resetRuleForm(); renderRulesList();
+    });
+
+    function syncSettingsUI() {
+      renderRulesList();
+      const key = (state.api?.apiKey || '').trim();
+      document.getElementById('apiKey').value = key;
+      const tag = document.getElementById('apiStatusTag');
+      tag.textContent = key ? 'Gemini 已接入' : '自动连接 / 本地引擎';
+      const voiceSel = document.getElementById('voiceSelect');
+      if (voiceSel) {
+        voiceSel.innerHTML = VOICE_OPTIONS.map(v => `<option value="${v.id}" ${state.voiceId === v.id ? 'selected' : ''}>${v.name}</option>`).join('');
+      }
+      document.getElementById('toggleSound').style.background = state.soundOn ? 'var(--accent)' : 'var(--border)';
+      document.getElementById('soundKnob').style.transform = `translateX(${state.soundOn ? 16 : 0}px)`;
+      document.getElementById('toggleMotion').style.background = state.reducedMotion ? 'var(--accent)' : 'var(--border)';
+      document.getElementById('motionKnob').style.transform = `translateX(${state.reducedMotion ? 16 : 0}px)`;
+    }
+
+    document.getElementById('voiceSelect').addEventListener('change', (e) => {
+      state.voiceId = e.target.value;
+      saveState();
+      SoundFX.tap();
+    });
+    document.getElementById('btnPreviewVoice').addEventListener('click', () => {
+      SoundFX.tap();
+      speakReply('好的，明天九点跑步', true);
+    });
+
+    document.getElementById('apiKey').addEventListener('input', (e) => {
+      state.api = { apiKey: e.target.value.trim() };
+      saveState();
+      const tag = document.getElementById('apiStatusTag');
+      if (tag) tag.textContent = state.api.apiKey ? 'Gemini 已接入' : '自动连接 / 本地引擎';
+    });
+
+    document.getElementById('btnTestApi').addEventListener('click', async () => {
+      const btn = document.getElementById('btnTestApi');
+      btn.textContent = '连接测试中...';
+      try {
+        await callGeminiAPI('你好');
+        SoundFX.check();
+        showBanner('Gemini 3 Flash 连接成功', '现在可以直接和小生物对话排程了', 'sparkle');
+      } catch (err) {
+        SoundFX.delete();
+        showBanner('未连接到云端 AI', '在 iPhone 独立部署时请粘贴免费 Gemini Key', 'alarmBell');
+      } finally {
+        btn.textContent = '测试 Gemini 连接';
+      }
+    });
+
+    document.getElementById('toggleSound').addEventListener('click', () => { state.soundOn = !state.soundOn; saveState(); syncSettingsUI(); SoundFX.tap(); });
+    document.getElementById('toggleMotion').addEventListener('click', () => { state.reducedMotion = !state.reducedMotion; saveState(); applyTheme(); });
+
+    document.getElementById('btnExportIcs').addEventListener('click', () => {
+      const tasks = getDayItems(TODAY_KEY).filter(t => t.kind === 'task');
+      if (!tasks.length) { showBanner('今日暂无日程', '先让小生物安排一件事吧', 'sparkle'); return; }
+      const dStr = TODAY_KEY.replace(/-/g, '');
+      let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//LittleCreature//CN\r\n';
+      tasks.forEach(t => {
+        const sh = String(Math.floor(t.time / 60)).padStart(2, '0');
+        const sm = String(t.time % 60).padStart(2, '0');
+        const endM = t.time + 60;
+        const eh = String(Math.floor(endM / 60) % 24).padStart(2, '0');
+        const em = String(endM % 60).padStart(2, '0');
+        ics += `BEGIN:VEVENT\r\nSUMMARY:${t.title}\r\nDTSTART:${dStr}T${sh}${sm}00\r\nDTEND:${dStr}T${eh}${em}00\r\nEND:VEVENT\r\n`;
+      });
+      ics += 'END:VCALENDAR';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.download = `小生物日程_${TODAY_KEY}.ics`;
+      a.click();
+      showBanner('已导出 .ics 日历文件', '可直接在 iPhone 导入系统日历', 'sparkle');
+    });
+
+    let clearArmed = false, clearTimer = null;
+    document.getElementById('btnResetDemo').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      if (!clearArmed) {
+        clearArmed = true; btn.textContent = '再点确认清空';
+        btn.style.background = 'var(--danger)'; btn.style.color = '#fff';
+        clearTimeout(clearTimer);
+        clearTimer = setTimeout(() => {
+          clearArmed = false; btn.textContent = '清空数据';
+          btn.style.background = 'var(--surface-alt)'; btn.style.color = 'var(--ink)';
+        }, 3000);
+        return;
+      }
+      clearTimeout(clearTimer); clearArmed = false;
+      btn.textContent = '清空数据'; btn.style.background = 'var(--surface-alt)'; btn.style.color = 'var(--ink)';
+      const savedKey = state.api?.apiKey || '';
+      state = structuredClone(DEFAULT_STATE);
+      state.api.apiKey = savedKey;
+      undoStack = []; completionVanished = false;
+      saveState(); applyTheme(); closeAllSheets(); renderAll(); SoundFX.delete();
+      showBanner('已清空全部日程', 'API Key 已为你保留', 'sparkle');
+    });
+
+    document.getElementById('btnSettings').addEventListener('click', () => {
+      skinDropdown.classList.remove('open'); btnSkin.classList.remove('active');
+      syncSettingsUI();
+      sheetBackdrop.classList.add('open'); settingsSheet.classList.add('open'); SoundFX.tap();
+    });
+    document.getElementById('btnCloseSettings').addEventListener('click', closeAllSheets);
+    sheetBackdrop.addEventListener('click', closeAllSheets);
+
+    document.getElementById('btnNotif').addEventListener('click', () => {
+      SoundFX.tap();
+      const next = getDayItems(TODAY_KEY).find(t => !t.done);
+      showBanner(next ? `即将开始：${next.title}` : '提醒预览正常', next ? fmtTime(next.time) : '有新日程时将在这里弹出提醒', 'alarmBell');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (skinDropdown.classList.contains('open') && !skinDropdown.contains(e.target) && !btnSkin.contains(e.target)) {
+        skinDropdown.classList.remove('open'); btnSkin.classList.remove('active');
+      }
+    });
+
+    function initSheetSwipeToClose() {
+      [notesSheet, timerEditSheet, settingsSheet].forEach(sheet => {
+        let startY = 0, dy = 0, pulling = false;
+        sheet.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('input, textarea, select, button')) return;
+          const scrollArea = sheet.querySelector('.overflow-y-auto');
+          if (scrollArea && scrollArea.contains(e.target) && scrollArea.scrollTop > 2) return;
+          startY = e.clientY; dy = 0; pulling = true;
+          sheet.style.transition = 'none';
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (!pulling) return;
+          dy = Math.max(0, e.clientY - startY);
+          if (dy > 4) sheet.style.transform = `translateY(${Math.round(dy)}px)`;
+        });
+        window.addEventListener('pointerup', () => {
+          if (!pulling) return;
+          pulling = false; sheet.style.transition = '';
+          if (dy > 90) closeAllSheets();
+          else sheet.style.transform = '';
+        });
+      });
+    }
+
+    /* =========================================================
+       12. BOOT
+       ========================================================= */
+    initHorizontalScrollRows();
+    initSheetSwipeToClose();
+    applyTheme();
+    renderAll();
+    requestAnimationFrame(drawDynamicBackground);
+  </script>
+</body>
+</html>
